@@ -1,0 +1,3713 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>林孝誠 Jerry Lin — 資深 UI/UX 設計師 × 數位行銷視覺企劃</title>
+  <meta name="description" content="林孝誠 Jerry Lin 個人履歷與精選作品集：9+ 年跨領域實戰經驗，專精 UI/UX 系統設計、RWD 響應式網頁、電商視覺轉換、商業攝影與 AI 自動化工作流。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #000000;
+      --bg-deep: #02050c;
+      --text-primary: #eef3fa;
+      --text-secondary: rgba(202, 216, 232, 0.84);
+      --text-muted: rgba(148, 168, 192, 0.78);
+      --accent-ice: #9ec0e6;
+      --accent-kicker: #7da5d1;
+      --glass-bg: linear-gradient(160deg, rgba(16, 26, 44, 0.5) 0%, rgba(6, 11, 21, 0.66) 100%);
+      --glass-bg-card: linear-gradient(160deg, rgba(16, 26, 44, 0.44) 0%, rgba(7, 12, 22, 0.58) 100%);
+      --glass-border: rgba(176, 206, 240, 0.26);
+      --glass-border-hover: rgba(208, 228, 252, 0.54);
+      --glass-highlight: rgba(255, 255, 255, 0.14);
+      --font-sans: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    ::selection {
+      background: rgba(158, 192, 230, 0.32);
+      color: #ffffff;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Organic Prismatic Halftone Fluid Shader Canvas (Nano Banana Style) */
+    #fluid-shader-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+      mix-blend-mode: screen;
+      opacity: 0.96;
+    }
+
+    /* Ambient Bioluminescent Dust Canvas */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0.55;
+    }
+
+    /* ============================================================
+       TOP NAVIGATION BAR
+       ============================================================ */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      padding: clamp(18px, 2.4vw, 30px) clamp(20px, 4.6vw, 68px);
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+      transition: background 0.45s var(--ease-out-expo), backdrop-filter 0.45s var(--ease-out-expo), padding 0.45s var(--ease-out-expo);
+      pointer-events: none;
+    }
+
+    .site-header.scrolled {
+      padding-top: 14px;
+      padding-bottom: 14px;
+      background: linear-gradient(180deg, rgba(2, 5, 12, 0.82) 0%, rgba(2, 5, 12, 0.18) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .site-nav {
+      grid-column: 2;
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 2.8vw, 44px);
+      pointer-events: auto;
+    }
+
+    .site-nav a {
+      text-decoration: none;
+      font-size: clamp(10.5px, 0.82vw, 12.5px);
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(212, 224, 238, 0.76);
+      position: relative;
+      padding: 4px 0;
+      white-space: nowrap;
+      transition: color 0.3s ease;
+    }
+
+    .site-nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-ice), transparent);
+      transform: scaleX(0);
+      transition: transform 0.35s var(--ease-out-expo);
+    }
+
+    .site-nav a:hover,
+    .site-nav a.active {
+      color: #ffffff;
+    }
+
+    .site-nav a:hover::after,
+    .site-nav a.active::after {
+      transform: scaleX(1);
+    }
+
+    .header-right {
+      grid-column: 3;
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      pointer-events: auto;
+    }
+
+    .lang-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(176, 206, 240, 0.3);
+      background: rgba(12, 20, 36, 0.56);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #dbe7f6;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: all 0.28s ease;
+    }
+
+    .lang-pill:hover {
+      border-color: rgba(210, 232, 255, 0.7);
+      background: rgba(30, 50, 82, 0.72);
+      color: #ffffff;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      opacity: 0.94;
+      transition: opacity 0.3s ease, filter 0.3s ease;
+    }
+
+    .brand-logo:hover {
+      opacity: 1;
+      filter: drop-shadow(0 0 10px rgba(175, 210, 250, 0.45));
+    }
+
+    .brand-logo svg {
+      height: clamp(10.5px, 0.96vw, 14px);
+      width: auto;
+      display: block;
+    }
+
+    .brand-reg {
+      font-size: clamp(10.5px, 0.9vw, 13px);
+      font-weight: 300;
+      color: rgba(235, 243, 252, 0.9);
+      line-height: 1;
+    }
+
+    /* ============================================================
+       SHARED SECTION, GLASS & BUTTON STYLES
+       ============================================================ */
+    .page-section {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background-color: transparent;
+    }
+
+    .section-artwork-wrap {
+      position: absolute;
+      inset: -2.5%;
+      width: 105%;
+      height: 105%;
+      z-index: 1;
+      pointer-events: none;
+      will-change: transform;
+      transition: transform 0.25s ease-out;
+    }
+
+    .section-artwork {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      user-select: none;
+      filter: contrast(1.04) saturate(1.04);
+    }
+
+    .artwork-section::before,
+    .artwork-section::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 110px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .artwork-section::before {
+      top: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    .artwork-section::after {
+      bottom: 0;
+      background: linear-gradient(0deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    #hero::before {
+      height: 70px;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    .section-ambient-glow {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      filter: blur(90px);
+      opacity: 0.26;
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .section-header-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: clamp(28px, 3.6vh, 44px);
+    }
+
+    .sec-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-kicker);
+      margin-bottom: 8px;
+    }
+
+    .sec-title {
+      font-size: clamp(26px, 2.7vw, 42px);
+      font-weight: 300;
+      line-height: 1.2;
+      letter-spacing: 0.01em;
+      color: #f0f5fc;
+    }
+
+    .sec-desc {
+      font-size: clamp(13px, 0.98vw, 15px);
+      font-weight: 300;
+      color: var(--text-muted);
+      max-width: 560px;
+      margin-top: 8px;
+    }
+
+    /* Shared Glass Panel Surface */
+    .glass-surface {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(135%);
+      -webkit-backdrop-filter: blur(22px) saturate(135%);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      box-shadow:
+        inset 0 1px 0 var(--glass-highlight),
+        inset 0 -1px 0 rgba(130, 170, 215, 0.06),
+        0 24px 64px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      transition: border-color 0.35s ease, transform 0.45s var(--ease-out-expo), box-shadow 0.45s var(--ease-out-expo);
+    }
+
+    .glass-surface::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 20%),
+        rgba(182, 214, 250, 0.14),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+    }
+
+    .glass-surface:hover::before {
+      opacity: 1;
+    }
+
+    .glass-surface:hover {
+      border-color: var(--glass-border-hover);
+    }
+
+    /* Shared Pill & Circle Buttons */
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(176, 206, 240, 0.34);
+      background: linear-gradient(180deg, rgba(20, 32, 52, 0.58) 0%, rgba(8, 14, 26, 0.74) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #dce7f5;
+      font-family: var(--font-sans);
+      font-size: clamp(10.5px, 0.78vw, 12px);
+      font-weight: 400;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 24px rgba(0, 0, 0, 0.4);
+      transition: all 0.32s var(--ease-out-expo);
+    }
+
+    .pill-btn:hover,
+    .pill-btn.active {
+      border-color: rgba(210, 232, 255, 0.74);
+      background: linear-gradient(180deg, rgba(38, 62, 98, 0.76) 0%, rgba(16, 28, 48, 0.88) 100%);
+      color: #ffffff;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 24px rgba(140, 185, 240, 0.26);
+      transform: translateY(-1px);
+    }
+
+    .pill-btn.sm {
+      padding: 8px 16px;
+      font-size: 11px;
+    }
+
+    .pill-btn .arrow-icon {
+      width: 11px;
+      height: 11px;
+      transition: transform 0.3s var(--ease-out-expo);
+      flex-shrink: 0;
+    }
+
+    .pill-btn:hover .arrow-icon {
+      transform: translate(2px, -2px);
+    }
+
+    .circle-btn {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 1px solid rgba(176, 206, 240, 0.34);
+      background: linear-gradient(180deg, rgba(18, 30, 50, 0.5) 0%, rgba(8, 14, 26, 0.68) 100%);
+      color: #dce7f5;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: all 0.32s var(--ease-out-expo);
+    }
+
+    .circle-btn:hover {
+      border-color: rgba(210, 232, 255, 0.72);
+      background: rgba(34, 54, 86, 0.72);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(140, 185, 240, 0.25);
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: rgba(204, 222, 244, 0.88);
+      background: rgba(140, 182, 234, 0.1);
+      border: 1px solid rgba(170, 204, 242, 0.22);
+    }
+
+    /* ============================================================
+       SECTION 1 — HERO (EXACT MOCKUP COMPOSITION)
+       ============================================================ */
+    #hero {
+      height: 100vh;
+      min-height: 700px;
+      max-height: 1120px;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      padding: clamp(74px, 8.8vh, 104px) clamp(24px, 4.6vw, 68px) clamp(36px, 5.5vh, 64px);
+    }
+
+    /* Top-Left Studio / Metrics Card */
+    .studio-card {
+      position: absolute;
+      top: clamp(74px, 9.2vh, 108px);
+      left: clamp(24px, 4.6vw, 68px);
+      width: clamp(285px, 25.5vw, 386px);
+      padding: clamp(20px, 2vw, 26px) clamp(20px, 2.1vw, 28px) clamp(18px, 1.9vw, 24px);
+      z-index: 12;
+    }
+
+    .studio-card-kicker {
+      font-size: clamp(9px, 0.7vw, 10.5px);
+      font-weight: 400;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: rgba(176, 198, 222, 0.78);
+    }
+
+    .studio-card-counter {
+      margin: clamp(22px, 2.8vh, 34px) 0 clamp(14px, 1.8vh, 20px);
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 10px;
+      font-size: clamp(36px, 3.45vw, 52px);
+      font-weight: 200;
+      letter-spacing: -0.02em;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .counter-num {
+      color: #edf3fa;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .counter-slash {
+      color: rgba(154, 178, 206, 0.56);
+      font-weight: 200;
+    }
+
+    .counter-unit {
+      color: #a6c7ec;
+      font-size: 0.64em;
+      letter-spacing: 0.08em;
+      font-weight: 300;
+      text-shadow: 0 0 22px rgba(158, 198, 242, 0.35);
+      transition: opacity 0.25s ease;
+    }
+
+    .studio-card-caption {
+      text-align: center;
+      font-size: clamp(10.5px, 0.78vw, 12px);
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      line-height: 1.65;
+      color: rgba(176, 196, 218, 0.84);
+      min-height: 3.2em;
+      transition: opacity 0.25s ease;
+    }
+
+    .studio-card-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .metric-dot {
+      width: 16px;
+      height: 2px;
+      border-radius: 2px;
+      background: rgba(164, 194, 228, 0.24);
+      transition: all 0.3s ease;
+    }
+
+    .metric-dot.active {
+      width: 28px;
+      background: var(--accent-ice);
+      box-shadow: 0 0 10px rgba(158, 192, 230, 0.65);
+    }
+
+    .studio-card-actions {
+      margin-top: clamp(18px, 2.4vh, 26px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .studio-card-actions .pill-btn {
+      flex: 1;
+      padding: 10px 16px;
+    }
+
+    .studio-card-actions .circle-btn svg {
+      transition: transform 0.4s var(--ease-out-expo);
+    }
+
+    .studio-card-actions .circle-btn.rotated svg {
+      transform: rotate(90deg);
+    }
+
+    /* Right Hero Headline */
+    .hero-headline-block {
+      position: absolute;
+      top: clamp(144px, 21.5vh, 236px);
+      right: clamp(24px, 4.6vw, 68px);
+      text-align: right;
+      z-index: 12;
+      max-width: min(46vw, 560px);
+    }
+
+    .hero-title {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: clamp(9px, 1.1vw, 15px);
+      filter: drop-shadow(0 0 24px rgba(185, 215, 250, 0.2));
+    }
+
+    .hero-title-row svg {
+      height: clamp(26px, 3.45vw, 52px);
+      width: auto;
+      display: block;
+    }
+
+    .hero-title-row rect {
+      fill: #f0f5fc;
+    }
+
+    .hero-role-badge {
+      margin-top: clamp(16px, 2.2vh, 26px);
+      font-size: clamp(12px, 1.02vw, 15px);
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      color: var(--accent-ice);
+    }
+
+    .hero-subtitle {
+      margin-top: 8px;
+      font-size: clamp(10.5px, 0.84vw, 13px);
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      line-height: 1.75;
+      color: rgba(178, 196, 218, 0.82);
+      text-wrap: balance;
+    }
+
+    /* Bottom-Right Explore Work Pill */
+    .hero-bottom-cta {
+      position: absolute;
+      right: clamp(24px, 4.6vw, 68px);
+      bottom: clamp(34px, 6.2vh, 66px);
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-bottom-cta .pill-btn {
+      padding: 12px 26px;
+      border-color: rgba(176, 206, 240, 0.36);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 32px rgba(95, 145, 205, 0.18);
+    }
+
+    /* Technical HUD Callouts */
+    .hud-callout {
+      position: absolute;
+      z-index: 9;
+      pointer-events: none;
+      opacity: 0.8;
+    }
+
+    .hud-callout-left {
+      left: 14.2%;
+      top: 47.4%;
+      width: clamp(168px, 15.8vw, 238px);
+    }
+
+    .hud-callout-center {
+      left: 41.8%;
+      top: 37.2%;
+      width: clamp(172px, 16.2vw, 248px);
+    }
+
+    .hud-svg {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .hud-line {
+      stroke: rgba(180, 208, 240, 0.34);
+      stroke-width: 0.75;
+      fill: none;
+    }
+
+    .hud-box {
+      stroke: rgba(180, 208, 240, 0.32);
+      stroke-width: 0.75;
+      fill: rgba(8, 16, 30, 0.22);
+    }
+
+    .hud-label {
+      font-family: var(--font-mono);
+      font-size: 6.4px;
+      fill: rgba(196, 218, 242, 0.84);
+      letter-spacing: 0.1em;
+    }
+
+    .hud-micro {
+      font-family: var(--font-mono);
+      font-size: 4.9px;
+      fill: rgba(176, 200, 228, 0.66);
+      letter-spacing: 0.07em;
+    }
+
+    /* ============================================================
+       SECTION 2 — STATEMENT, 4 CORE CAPABILITIES & 3 PERSPECTIVES
+       ============================================================ */
+    #capabilities {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: clamp(86px, 10vh, 130px) clamp(24px, 5.2vw, 76px) clamp(76px, 9vh, 116px);
+    }
+
+    .statement-wrap {
+      margin-bottom: clamp(42px, 5.6vh, 72px);
+    }
+
+    .statement-heading {
+      font-size: clamp(22px, 2.85vw, 44px);
+      font-weight: 300;
+      line-height: 1.32;
+      letter-spacing: 0.02em;
+      color: #eef3fa;
+    }
+
+    .statement-line {
+      display: block;
+    }
+
+    .statement-line-1 {
+      padding-left: clamp(0px, 6%, 84px);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.28em;
+    }
+
+    .statement-line-2 {
+      padding-left: clamp(0px, 19%, 250px);
+    }
+
+    .statement-line-3 {
+      padding-left: clamp(0px, 6%, 84px);
+    }
+
+    .accent-ice {
+      color: var(--accent-ice);
+      text-shadow: 0 0 28px rgba(145, 190, 240, 0.25);
+    }
+
+    /* 3 Overlapping Echoing Glass Spheres */
+    .transform-spheres {
+      display: inline-flex;
+      align-items: center;
+      position: relative;
+      width: 1.62em;
+      height: 0.88em;
+      margin: 0 0.08em;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    .sphere {
+      position: absolute;
+      border-radius: 50%;
+      top: 50%;
+      transform: translateY(-50%);
+      transition: transform 0.6s var(--ease-out-expo);
+    }
+
+    .sphere-1 {
+      left: 0;
+      width: 0.82em;
+      height: 0.82em;
+      background: radial-gradient(circle at 32% 30%, rgba(168, 186, 206, 0.85) 0%, rgba(74, 88, 108, 0.72) 52%, rgba(28, 36, 48, 0.88) 100%);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.4), 0 4px 12px rgba(0, 0, 0, 0.55);
+      z-index: 1;
+    }
+
+    .sphere-2 {
+      left: 0.54em;
+      width: 0.64em;
+      height: 0.64em;
+      background: radial-gradient(circle at 35% 32%, rgba(198, 212, 228, 0.9) 0%, rgba(102, 118, 138, 0.78) 56%, rgba(44, 54, 68, 0.88) 100%);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.45), 0 4px 10px rgba(0, 0, 0, 0.45);
+      z-index: 2;
+    }
+
+    .sphere-3 {
+      left: 1.0em;
+      width: 0.46em;
+      height: 0.46em;
+      background: radial-gradient(circle at 36% 32%, rgba(232, 240, 250, 0.96) 0%, rgba(140, 158, 178, 0.84) 60%, rgba(70, 84, 100, 0.9) 100%);
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.55), 0 3px 8px rgba(0, 0, 0, 0.4);
+      z-index: 3;
+    }
+
+    .statement-heading:hover .sphere-2 { transform: translate(3px, -50%); }
+    .statement-heading:hover .sphere-3 { transform: translate(6px, -50%); }
+
+    /* 4-Column Capability Cards */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: clamp(14px, 1.55vw, 22px);
+    }
+
+    .service-card {
+      background: var(--glass-bg-card);
+      min-height: clamp(300px, 36vh, 395px);
+      padding: clamp(18px, 1.75vw, 26px) clamp(18px, 1.85vw, 26px) clamp(18px, 1.75vw, 24px);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 30px 70px rgba(0, 0, 0, 0.65),
+        0 0 34px rgba(130, 176, 232, 0.14);
+    }
+
+    .service-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: clamp(9.5px, 0.72vw, 11px);
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(186, 206, 228, 0.78);
+    }
+
+    .service-card-title {
+      margin-top: clamp(30px, 4.4vh, 52px);
+      font-size: clamp(18px, 1.48vw, 22px);
+      font-weight: 400;
+      line-height: 1.3;
+      letter-spacing: 0.015em;
+      color: #f0f5fc;
+    }
+
+    .service-card-desc {
+      margin-top: 12px;
+      font-size: clamp(12px, 0.9vw, 13.5px);
+      font-weight: 300;
+      line-height: 1.62;
+      color: rgba(188, 206, 226, 0.8);
+    }
+
+    .service-card-footer {
+      margin-top: auto;
+      padding-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .service-card-meta {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--accent-kicker);
+      text-transform: uppercase;
+    }
+
+    .service-card .circle-btn svg {
+      transition: transform 0.35s var(--ease-out-expo);
+    }
+
+    .service-card:hover .circle-btn {
+      border-color: rgba(215, 235, 255, 0.78);
+      background: rgba(42, 66, 102, 0.72);
+      color: #ffffff;
+    }
+
+    .service-card:hover .circle-btn svg {
+      transform: translate(2px, -2px);
+    }
+
+    /* Integrated Three-Perspective Glass Panel */
+    .lens-panel {
+      margin-top: clamp(22px, 2.8vh, 32px);
+      padding: clamp(18px, 2vw, 24px) clamp(20px, 2.4vw, 30px);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      gap: 24px;
+      background: linear-gradient(155deg, rgba(12, 20, 36, 0.62) 0%, rgba(5, 10, 20, 0.76) 100%);
+    }
+
+    .lens-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .lens-headline {
+      font-size: clamp(14.5px, 1.1vw, 16.5px);
+      font-weight: 400;
+      color: #f0f5fc;
+      margin-bottom: 5px;
+      line-height: 1.45;
+    }
+
+    .lens-body {
+      font-size: clamp(12.5px, 0.92vw, 14px);
+      font-weight: 300;
+      color: rgba(188, 206, 226, 0.8);
+      line-height: 1.65;
+    }
+
+    /* ============================================================
+       SECTION 3 — SELECTED PORTFOLIO (DARK GLASS GALLERY)
+       ============================================================ */
+    #portfolio {
+      padding: clamp(84px, 10vh, 128px) clamp(24px, 5.2vw, 76px);
+      background: transparent;
+    }
+
+    #portfolio::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(ellipse 75% 45% at 50% 0%, rgba(28, 56, 104, 0.16), transparent 70%);
+    }
+
+    .portfolio-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .portfolio-ext-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(18px, 2vw, 26px);
+    }
+
+    .work-card {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      background: linear-gradient(160deg, rgba(14, 23, 39, 0.56) 0%, rgba(6, 10, 19, 0.78) 100%);
+    }
+
+    .work-card:hover {
+      transform: translateY(-5px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 28px 68px rgba(0, 0, 0, 0.7),
+        0 0 32px rgba(120, 170, 232, 0.14);
+    }
+
+    .work-cover {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #060b14;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(176, 206, 240, 0.14);
+    }
+
+    .work-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.65s var(--ease-out-expo), filter 0.4s ease;
+    }
+
+    .work-card:hover .work-cover img {
+      transform: scale(1.04);
+    }
+
+    .work-badges {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .work-badge {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: #eef4fc;
+      background: rgba(5, 10, 20, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(176, 206, 240, 0.28);
+    }
+
+    .work-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .work-title {
+      font-size: clamp(16.5px, 1.25vw, 19px);
+      font-weight: 400;
+      line-height: 1.4;
+      color: #f0f5fc;
+    }
+
+    .work-summary {
+      font-size: 13.5px;
+      font-weight: 300;
+      line-height: 1.65;
+      color: rgba(186, 204, 224, 0.78);
+      flex: 1;
+    }
+
+    .work-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      margin-top: 4px;
+      border-top: 1px solid rgba(176, 206, 240, 0.14);
+    }
+
+    .work-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .work-cta-link {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--accent-ice);
+      white-space: nowrap;
+      transition: transform 0.25s ease;
+    }
+
+    .work-card:hover .work-cta-link {
+      transform: translateX(3px);
+    }
+
+    /* ============================================================
+       SECTION 4 — EXPERIENCE ACCORDION & HIGHLIGHTS
+       ============================================================ */
+    #experience {
+      padding: clamp(72px, 9vh, 116px) clamp(24px, 5.2vw, 76px);
+      background: transparent;
+    }
+
+    #experience::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(ellipse 65% 50% at 85% 35%, rgba(26, 54, 102, 0.14), transparent 70%);
+    }
+
+    .exp-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .exp-item {
+      background: linear-gradient(155deg, rgba(14, 23, 39, 0.54) 0%, rgba(6, 10, 19, 0.72) 100%);
+    }
+
+    .exp-head {
+      width: 100%;
+      padding: 20px 24px;
+      background: transparent;
+      border: none;
+      color: inherit;
+      font-family: inherit;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+    }
+
+    .exp-role-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+
+    .exp-role {
+      font-size: clamp(16px, 1.25vw, 19px);
+      font-weight: 400;
+      color: #f0f5fc;
+    }
+
+    .exp-duration {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-ice);
+      background: rgba(145, 190, 240, 0.12);
+      border: 1px solid rgba(170, 204, 242, 0.25);
+    }
+
+    .exp-company {
+      font-size: 13.5px;
+      font-weight: 300;
+      color: var(--text-muted);
+    }
+
+    .exp-toggle-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      border: 1px solid rgba(176, 206, 240, 0.3);
+      background: rgba(16, 28, 48, 0.45);
+      display: grid;
+      place-items: center;
+      color: #dce7f5;
+      transition: transform 0.35s var(--ease-out-expo), border-color 0.25s ease;
+    }
+
+    .exp-item.open .exp-toggle-icon {
+      transform: rotate(45deg);
+      border-color: var(--accent-ice);
+      color: var(--accent-ice);
+    }
+
+    .exp-details {
+      display: none;
+      padding: 0 24px 22px;
+      border-top: 1px solid rgba(176, 206, 240, 0.12);
+    }
+
+    .exp-item.open .exp-details {
+      display: block;
+    }
+
+    .exp-list {
+      margin-top: 16px;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.68;
+      color: rgba(202, 216, 232, 0.84);
+    }
+
+    .exp-list li::marker {
+      color: var(--accent-ice);
+    }
+
+    /* Highlights Panel */
+    .highlights-card {
+      padding: 24px 26px;
+      background: linear-gradient(155deg, rgba(14, 24, 42, 0.56) 0%, rgba(6, 11, 22, 0.74) 100%);
+    }
+
+    .highlights-title {
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--accent-ice);
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 28px;
+    }
+
+    .hl-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      font-size: 13.5px;
+      font-weight: 300;
+      line-height: 1.65;
+      color: rgba(202, 216, 232, 0.84);
+    }
+
+    .hl-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-top: 9px;
+      flex-shrink: 0;
+      background: var(--accent-ice);
+      box-shadow: 0 0 10px rgba(158, 192, 230, 0.75);
+    }
+
+    /* ============================================================
+       SECTION 5 — MY VISION & CONTACT (EXACT SECTION 3 MOCKUP)
+       ============================================================ */
+    #vision {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: clamp(68px, 8.5vh, 108px) clamp(24px, 6.2vw, 92px);
+    }
+
+    #vision .section-artwork {
+      object-position: left center;
+    }
+
+    .vision-card {
+      position: relative;
+      z-index: 10;
+      width: clamp(340px, 38vw, 540px);
+      min-height: clamp(540px, 76vh, 720px);
+      padding: clamp(30px, 3.2vw, 44px) clamp(26px, 2.8vw, 40px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(168deg, rgba(16, 26, 44, 0.6) 0%, rgba(7, 13, 24, 0.78) 100%);
+    }
+
+    .vision-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .vision-title {
+      font-size: clamp(32px, 3.2vw, 48px);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      color: #eef3fa;
+    }
+
+    .vision-signature {
+      width: 142px;
+      height: 36px;
+      color: rgba(166, 200, 240, 0.76);
+      margin-top: 8px;
+      display: block;
+    }
+
+    .vision-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      overflow: hidden;
+      border: 1px solid rgba(186, 214, 246, 0.4);
+      background: radial-gradient(circle at 50% 30%, rgba(92, 132, 188, 0.35), rgba(8, 14, 28, 0.9));
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+    }
+
+    .vision-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+
+    .vision-body-wrap {
+      margin-top: auto;
+      padding-top: 44px;
+    }
+
+    .vision-kicker {
+      font-family: var(--font-mono);
+      font-size: clamp(9.5px, 0.74vw, 11px);
+      font-weight: 400;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--accent-kicker);
+      margin-bottom: 14px;
+    }
+
+    .vision-text {
+      font-size: clamp(13.5px, 1vw, 15px);
+      font-weight: 300;
+      line-height: 1.72;
+      color: rgba(212, 224, 238, 0.88);
+      margin-bottom: 24px;
+    }
+
+    .vision-contact-box {
+      padding-top: 20px;
+      border-top: 1px solid rgba(176, 206, 240, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .email-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: transparent;
+      border: none;
+      color: var(--accent-ice);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      padding: 0;
+      width: fit-content;
+      transition: color 0.25s ease;
+    }
+
+    .email-row:hover {
+      color: #ffffff;
+    }
+
+    .vision-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .site-footer {
+      position: relative;
+      z-index: 10;
+      padding: 24px 24px 36px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: rgba(148, 168, 192, 0.62);
+      background: var(--bg-void);
+      border-top: 1px solid rgba(176, 206, 240, 0.08);
+    }
+
+    /* ============================================================
+       DARK FROSTED-GLASS MODALS (CASE STUDY CAROUSEL & SKILLS)
+       ============================================================ */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(1, 4, 10, 0.8);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s var(--ease-out-expo);
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-sheet {
+      width: min(920px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px 26px 28px;
+      background: linear-gradient(162deg, rgba(14, 23, 40, 0.92) 0%, rgba(5, 9, 18, 0.97) 100%);
+      transform: translateY(18px) scale(0.98);
+      transition: transform 0.38s var(--ease-out-expo);
+    }
+
+    .modal-sheet.compact {
+      width: min(560px, 100%);
+      padding: 28px 30px;
+    }
+
+    .modal-backdrop.open .modal-sheet {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .modal-nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-stage {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #040812;
+      border: 1px solid rgba(176, 206, 240, 0.2);
+      margin-bottom: 12px;
+    }
+
+    .carousel-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+
+    .carousel-track::-webkit-scrollbar { display: none; }
+
+    .carousel-slide {
+      flex: 0 0 100%;
+      width: 100%;
+      scroll-snap-align: start;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #040812;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 15;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(190, 216, 248, 0.38);
+      background: rgba(6, 12, 24, 0.78);
+      color: #ffffff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.25s ease;
+    }
+
+    .carousel-arrow.prev { left: 12px; }
+    .carousel-arrow.next { right: 12px; }
+
+    .carousel-arrow:hover {
+      background: rgba(38, 66, 110, 0.9);
+      border-color: rgba(215, 236, 255, 0.8);
+    }
+
+    .carousel-arrow.hidden { display: none; }
+
+    .carousel-counter {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #eef4fc;
+      background: rgba(5, 10, 20, 0.78);
+      border: 1px solid rgba(176, 206, 240, 0.28);
+    }
+
+    .carousel-thumbs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 16px;
+    }
+
+    .thumb-item {
+      width: 72px;
+      height: 48px;
+      flex-shrink: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      background: #060b14;
+      opacity: 0.65;
+      transition: all 0.25s ease;
+    }
+
+    .thumb-item.active,
+    .thumb-item:hover {
+      border-color: var(--accent-ice);
+      opacity: 1;
+    }
+
+    .thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-title {
+      margin: 12px 0 8px;
+      font-size: clamp(20px, 1.8vw, 25px);
+      font-weight: 400;
+      line-height: 1.35;
+      color: #f0f5fc;
+    }
+
+    .modal-lead {
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.68;
+      color: rgba(196, 212, 230, 0.82);
+      margin-bottom: 20px;
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .case-box {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(10, 18, 32, 0.62);
+      border: 1px solid rgba(176, 206, 240, 0.16);
+    }
+
+    .case-box h4 {
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--accent-ice);
+      margin-bottom: 8px;
+    }
+
+    .case-box p,
+    .case-box ul {
+      font-size: 13.5px;
+      font-weight: 300;
+      line-height: 1.65;
+      color: rgba(202, 216, 232, 0.84);
+    }
+
+    .case-box ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .skill-modal-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin: 18px 0 24px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 120;
+      transform: translateX(-50%) translateY(16px);
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(12, 22, 40, 0.92);
+      border: 1px solid rgba(176, 206, 240, 0.38);
+      backdrop-filter: blur(12px);
+      color: #eef4fc;
+      font-size: 13px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.85s var(--ease-out-expo), transform 0.85s var(--ease-out-expo);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============================================================
+       RESPONSIVE BREAKPOINTS
+       ============================================================ */
+    @media (max-width: 1080px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .statement-line-1,
+      .statement-line-2,
+      .statement-line-3 {
+        padding-left: 0;
+      }
+      .lens-panel {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .hud-callout {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .site-header {
+        grid-template-columns: auto 1fr;
+      }
+      .site-nav {
+        grid-column: 1;
+        gap: 14px;
+      }
+      .site-nav a {
+        font-size: 10.5px;
+      }
+      .header-right {
+        grid-column: 2;
+        gap: 10px;
+      }
+      .brand-logo {
+        display: none;
+      }
+      #hero {
+        height: auto;
+        min-height: 100vh;
+        max-height: none;
+      }
+      .hero-inner {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 40px;
+        min-height: 100vh;
+        padding-top: 90px;
+        padding-bottom: 40px;
+      }
+      .studio-card,
+      .hero-headline-block,
+      .hero-bottom-cta {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        max-width: 100%;
+      }
+      .studio-card {
+        width: 100%;
+        max-width: 370px;
+      }
+      .hero-headline-block,
+      .hero-bottom-cta {
+        align-self: flex-end;
+      }
+      .services-grid,
+      .works-grid,
+      .highlights-grid,
+      .case-grid {
+        grid-template-columns: 1fr;
+      }
+      #vision {
+        justify-content: center;
+      }
+      .vision-card {
+        width: 100%;
+        max-width: 520px;
+        min-height: 480px;
+      }
+      .modal-backdrop {
+        padding: 10px;
+      }
+      .modal-sheet {
+        padding: 18px 18px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Interactive Organic Prismatic Halftone Fluid Canvas (Nano Banana Style) -->
+  <canvas id="fluid-shader-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Bioluminescent Floating Dust -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Fixed Top Navigation -->
+  <header class="site-header" id="siteHeader">
+    <nav class="site-nav" aria-label="Primary Navigation">
+      <a href="#capabilities" data-nav="capabilities" data-i18n="nav.capabilities">核心專長</a>
+      <a href="#portfolio" data-nav="portfolio" data-i18n="nav.portfolio">精選作品</a>
+      <a href="#experience" data-nav="experience" data-i18n="nav.experience">工作經歷</a>
+      <a href="#vision" data-nav="vision" data-i18n="nav.contact">願景與聯絡</a>
+    </nav>
+    <div class="header-right">
+      <button type="button" class="lang-pill" id="langToggle" aria-label="Switch language">EN</button>
+      <a href="#hero" class="brand-logo" aria-label="JERRY LIN®">
+        <span id="logoWordmark"></span>
+        <span class="brand-reg" aria-hidden="true">®</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================================
+         SECTION 1: HERO — JERRY LIN / UI·UX DESIGN
+         ========================================================== -->
+    <section class="page-section artwork-section" id="hero" aria-label="Hero">
+      <div class="section-artwork-wrap" data-parallax="14">
+        <img
+          src="assets/section1-hero.jpg"
+          alt="Translucent bioluminescent glass orchid flowers connected by dark sapphire silk ribbons"
+          class="section-artwork"
+        />
+      </div>
+
+      <!-- Technical HUD Callout 1 -->
+      <div class="hud-callout hud-callout-left" data-parallax="-6" aria-hidden="true">
+        <svg class="hud-svg" viewBox="0 0 220 130">
+          <text x="2" y="10" class="hud-label">EDU / SHU-TE UNIV.</text>
+          <polyline points="0,15 80,15 112,72" class="hud-line" />
+          <rect x="112" y="66" width="102" height="58" class="hud-box" />
+          <text x="119" y="79" class="hud-micro">ANIMATION &amp; GAME DESIGN</text>
+          <text x="119" y="90" class="hud-micro">EXP: 9+ YEARS PRACTICE</text>
+          <text x="119" y="101" class="hud-micro">FOCUS: UI·UX / RWD / CRO</text>
+          <text x="119" y="112" class="hud-micro">BASE: TAIPEI, TAIWAN</text>
+        </svg>
+      </div>
+
+      <!-- Technical HUD Callout 2 -->
+      <div class="hud-callout hud-callout-center" data-parallax="-9" aria-hidden="true">
+        <svg class="hud-svg" viewBox="0 0 236 140">
+          <rect x="2" y="2" width="104" height="72" class="hud-box" />
+          <text x="10" y="18" class="hud-micro">SYSTEM / DESIGN OPS</text>
+          <text x="10" y="30" class="hud-micro">FIGMA · AUTO LAYOUT</text>
+          <text x="10" y="42" class="hud-micro">SPINE 2D · AE · PR</text>
+          <text x="10" y="54" class="hud-micro">HTML · CSS · JS HANDOFF</text>
+          <text x="10" y="66" class="hud-micro">AI AGENT WORKFLOW</text>
+          <polyline points="106,74 140,114 228,114" class="hud-line" />
+          <text x="145" y="109" class="hud-label">09.05 — CRAFT &amp; AI</text>
+        </svg>
+      </div>
+
+      <div class="hero-inner">
+        <!-- Top-Left Personal Metrics Glass Card -->
+        <aside class="glass-surface studio-card" data-spotlight>
+          <div class="studio-card-kicker" data-i18n="hero.cardKicker">林孝誠 JERRY LIN / UI·UX DESIGNER</div>
+
+          <div class="studio-card-counter" aria-live="polite">
+            <span class="counter-num" id="counterNum">9+</span>
+            <span class="counter-slash">/</span>
+            <span class="counter-unit" id="counterUnit">YRS</span>
+          </div>
+
+          <p class="studio-card-caption" id="counterCaption">
+            年跨領域設計實戰經驗<br />UI/UX 系統 × 數位行銷視覺
+          </p>
+
+          <div class="studio-card-dots" aria-hidden="true">
+            <span class="metric-dot active" data-dot="0"></span>
+            <span class="metric-dot" data-dot="1"></span>
+            <span class="metric-dot" data-dot="2"></span>
+          </div>
+
+          <div class="studio-card-actions">
+            <a href="assets/JerryLin_Resume.pdf" download="林孝誠_JerryLin_履歷表.pdf" class="pill-btn">
+              <span data-i18n="hero.resumeBtn">下載履歷 PDF</span>
+              <svg class="arrow-icon" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <button type="button" class="circle-btn" id="cycleMetricBtn" aria-label="切換核心指標" title="切換指標">
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+                <path d="M7 2.5V11.5M2.5 7H11.5" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+        </aside>
+
+        <!-- Right-Aligned Scanline Pixel Hero Headline -->
+        <div class="hero-headline-block">
+          <h1 class="hero-title" aria-label="JERRY LIN UI/UX DESIGN">
+            <span class="sr-only">林孝誠 Jerry Lin — UI/UX Design</span>
+            <span class="hero-title-row" id="heroWordRow1" aria-hidden="true"></span>
+            <span class="hero-title-row" id="heroWordRow2" aria-hidden="true"></span>
+          </h1>
+          <div class="hero-role-badge" data-i18n="hero.roleBadge">林孝誠 · 資深 UI/UX 設計師 × 數位行銷視覺企劃</div>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            專注多平台 UI/UX 系統架構、RWD 響應式網頁、高轉換電商視覺、<br />
+            商業攝影與 AI 自動化工作流。
+          </p>
+        </div>
+
+        <!-- Bottom-Right Explore Work Pill -->
+        <div class="hero-bottom-cta">
+          <a href="#portfolio" class="pill-btn">
+            <span data-i18n="hero.exploreBtn">瀏覽精選作品集</span>
+            <svg class="arrow-icon" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 2: STATEMENT, 4 CORE CAPABILITY CARDS & 3 LENSES
+         ========================================================== -->
+    <section class="page-section artwork-section" id="capabilities" aria-label="Core Capabilities">
+      <div class="section-artwork-wrap" data-parallax="12">
+        <img
+          src="assets/section2-services.jpg"
+          alt="Luminous translucent glass orchid flower glowing behind frosted glass cards"
+          class="section-artwork"
+        />
+      </div>
+
+      <div class="container">
+        <div class="statement-wrap reveal">
+          <h2 class="statement-heading">
+            <span class="statement-line statement-line-1">
+              <span data-i18n="stmt.l1a">專注 UI/UX 系統</span>
+              <span class="transform-spheres" aria-hidden="true">
+                <span class="sphere sphere-1"></span>
+                <span class="sphere sphere-2"></span>
+                <span class="sphere sphere-3"></span>
+              </span>
+              <span data-i18n="stmt.l1b">將大膽想法</span>
+            </span>
+            <span class="statement-line statement-line-2" data-i18n="stmt.l2">
+              轉化為具辨識度的數位產品
+            </span>
+            <span class="statement-line statement-line-3">
+              <span data-i18n="stmt.l3a">與</span>
+              <span class="accent-ice" data-i18n="stmt.l3b">高轉換商業視覺</span>
+              <span data-i18n="stmt.l3c">體驗。</span>
+            </span>
+          </h2>
+        </div>
+
+        <!-- 4 Frosted Glass Capability Cards (Mapped 1:1 to Jerry's 4 Skill Pillars) -->
+        <div class="services-grid" id="capabilitiesGrid"></div>
+
+        <!-- Integrated Three-Perspective Lens Switcher -->
+        <div class="glass-surface lens-panel reveal" data-spotlight>
+          <div class="lens-tabs" role="tablist">
+            <button type="button" class="pill-btn sm active" data-lens="uiux" data-i18n="lens.tab1">01 產品 UI/UX 視角</button>
+            <button type="button" class="pill-btn sm" data-lens="growth" data-i18n="lens.tab2">02 商業轉換視角</button>
+            <button type="button" class="pill-btn sm" data-lens="visual" data-i18n="lens.tab3">03 視覺敘事與 AI</button>
+          </div>
+          <div>
+            <h3 class="lens-headline" id="lensHeadline"></h3>
+            <p class="lens-body" id="lensBody"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 3: SELECTED PORTFOLIO GALLERY (8 WORKS, 13 IMAGES)
+         ========================================================== -->
+    <section class="page-section" id="portfolio" aria-label="Selected Portfolio">
+      <div class="container">
+        <div class="section-header-bar reveal">
+          <div>
+            <div class="sec-kicker">SELECTED PORTFOLIO · 01 — 08</div>
+            <h2 class="sec-title" data-i18n="portfolio.title">精選作品集</h2>
+            <p class="sec-desc" data-i18n="portfolio.desc">點擊任一作品卡片即可檢視完整案例背景、設計策略、交付項目與多張實景輪播。</p>
+          </div>
+          <div class="portfolio-ext-actions">
+            <a href="assets/JerryLin_Portfolio.pdf" download="林孝誠_JerryLin_精選作品集.pdf" class="pill-btn sm">
+              <span data-i18n="portfolio.pdfBtn">精選作品集 PDF</span>
+              <svg class="arrow-icon" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="https://drive.google.com/drive/folders/0B3XB9QtGSEQBNXpMUFMxYUtCS1U?resourcekey=0-oum3JDkx-ozecM6ydr0m5w" target="_blank" rel="noopener noreferrer" class="pill-btn sm">
+              <span data-i18n="portfolio.overviewBtn">作品集總覽</span>
+              <svg class="arrow-icon" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="portfolio-toolbar reveal">
+          <div class="filter-bar" role="tablist" aria-label="Portfolio Categories">
+            <button type="button" class="pill-btn sm active" data-filter="all" data-i18n="filter.all">全部作品</button>
+            <button type="button" class="pill-btn sm" data-filter="uiux" data-i18n="filter.uiux">UI/UX 介面</button>
+            <button type="button" class="pill-btn sm" data-filter="web" data-i18n="filter.web">網頁視覺</button>
+            <button type="button" class="pill-btn sm" data-filter="graphic" data-i18n="filter.graphic">平面與攝影</button>
+            <button type="button" class="pill-btn sm" data-filter="art" data-i18n="filter.art">插畫角色</button>
+          </div>
+        </div>
+
+        <div class="works-grid" id="worksGrid"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 4: PROFESSIONAL EXPERIENCE & HIGHLIGHTS
+         ========================================================== -->
+    <section class="page-section" id="experience" aria-label="Professional Experience">
+      <div class="container">
+        <div class="section-header-bar reveal">
+          <div>
+            <div class="sec-kicker">EXPERIENCE &amp; LEADERSHIP</div>
+            <h2 class="sec-title" data-i18n="exp.title">專業工作經歷</h2>
+            <p class="sec-desc" data-i18n="exp.desc">橫跨軟體系統整合、跨國遊戲平台、精品零售、大型醫療衛教與數位教育科技（完整時間軸詳見履歷 PDF）。</p>
+          </div>
+          <a href="assets/JerryLin_Resume.pdf" download="林孝誠_JerryLin_履歷表.pdf" class="pill-btn sm">
+            <span data-i18n="hero.resumeBtn">下載履歷 PDF</span>
+            <svg class="arrow-icon" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="exp-stack reveal" id="expStack"></div>
+
+        <div class="glass-surface highlights-card reveal" data-spotlight>
+          <h3 class="highlights-title" data-i18n="hl.title">跨職能實戰亮點</h3>
+          <div class="highlights-grid" id="highlightsGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================
+         SECTION 5: MY VISION & CONTACT (EXACT SECTION 3 MOCKUP)
+         ========================================================== -->
+    <section class="page-section artwork-section" id="vision" aria-label="My Vision and Contact">
+      <div class="section-artwork-wrap" data-parallax="12">
+        <img
+          src="assets/section3-vision.jpg"
+          alt="Sculptural translucent glass orchid flower with flowing blue filaments"
+          class="section-artwork"
+        />
+      </div>
+
+      <article class="glass-surface vision-card reveal" data-spotlight>
+        <div class="vision-top">
+          <div>
+            <h2 class="vision-title" data-i18n="vision.title">My Vision</h2>
+            <svg class="vision-signature" viewBox="0 0 220 58" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-label="Jerry Lin Signature">
+              <path d="M36 14 C32 28, 28 46, 18 49 C11 51, 9 43, 17 38 C28 31, 43 27, 50 28 C55 29, 53 38, 46 38 C40 38, 44 29, 54 30 C61 31, 61 39, 68 35 C74 32, 74 26, 79 28 C83 30, 81 37, 87 36 C93 35, 97 27, 102 28 C106 29, 104 37, 110 35 C115 33, 121 26, 124 31 C126 35, 116 50, 112 52 C110 53, 118 41, 134 31" />
+              <path d="M144 15 C140 27, 136 39, 146 39 C155 39, 162 34, 167 30 C166 34, 166 38, 171 37 C176 36, 181 28, 185 30 C188 32, 185 38, 191 36 C197 34, 203 29, 211 33" />
+              <circle cx="166" cy="22" r="1.4" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
+          <div class="vision-avatar" title="林孝誠 Jerry Lin">
+            <img src="assets/portrait.webp" alt="林孝誠 Jerry Lin 形象照" />
+          </div>
+        </div>
+
+        <div class="vision-body-wrap">
+          <div class="vision-kicker" data-i18n="vision.kicker">NO FIXED FORM. NO LIMITS. · 9+ YEARS EXPERIENCE</div>
+          <p class="vision-text" data-i18n="vision.body">
+            樹德科技大學動畫與遊戲設計系畢業。我相信最好的設計從不拘泥於單一形式——透過 Design System 工程思維、商業轉換數據與 AI 自動化工作流，將藝術敘事與互動體驗深度融合，為每個產品打造超越期待的數位價值。
+          </p>
+
+          <div class="vision-contact-box">
+            <button type="button" class="email-row" id="copyEmailBtn" title="點擊複製信箱">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="M22 6l-10 7L2 6"></path>
+              </svg>
+              <span>a65756751@yahoo.com.tw</span>
+            </button>
+
+            <div class="vision-actions">
+              <a href="mailto:a65756751@yahoo.com.tw" class="pill-btn sm">
+                <span data-i18n="contact.send">寄送 Email</span>
+                <svg class="arrow-icon" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </a>
+              <button type="button" class="pill-btn sm" id="copyEmailPill" data-i18n="contact.copy">複製信箱</button>
+              <a href="assets/JerryLin_Resume.pdf" download="林孝誠_JerryLin_履歷表.pdf" class="pill-btn sm">
+                <span data-i18n="contact.resume">履歷 PDF</span>
+              </a>
+              <a href="assets/JerryLin_Portfolio.pdf" download="林孝誠_JerryLin_精選作品集.pdf" class="pill-btn sm">
+                <span data-i18n="contact.portfolio">作品集 PDF</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    © 林孝誠 Jerry Lin · UI/UX Designer &amp; Visual Strategist
+  </footer>
+
+  <!-- Case Study Multi-Image Carousel Modal -->
+  <div class="modal-backdrop" id="workModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle">
+    <div class="glass-surface modal-sheet" data-spotlight>
+      <div class="modal-top">
+        <div class="modal-nav-group">
+          <button type="button" class="pill-btn sm" id="modalPrevWork">← <span data-i18n="modal.prevWork">上一件</span></button>
+          <button type="button" class="pill-btn sm" id="modalNextWork"><span data-i18n="modal.nextWork">下一件</span> →</button>
+        </div>
+        <button type="button" class="circle-btn" id="workModalCloseBtn" aria-label="關閉視窗">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M3 3L11 11M11 3L3 11" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-stage">
+        <div class="carousel-track" id="carouselTrack"></div>
+        <button type="button" class="carousel-arrow prev hidden" id="carouselPrevBtn" aria-label="上一張圖片">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button type="button" class="carousel-arrow next hidden" id="carouselNextBtn" aria-label="下一張圖片">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+        <div class="carousel-counter" id="carouselCounter">1 / 1</div>
+      </div>
+
+      <div class="carousel-thumbs" id="carouselThumbs"></div>
+
+      <span class="tag-chip" id="modalCatBadge">UI/UX 介面</span>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <p class="modal-lead" id="modalLead"></p>
+
+      <div class="case-grid">
+        <div class="case-box">
+          <h4 data-i18n="modal.sec1">專案背景與挑戰</h4>
+          <p id="modalChallenge"></p>
+        </div>
+        <div class="case-box">
+          <h4 data-i18n="modal.sec2">設計策略與解決方案</h4>
+          <p id="modalSolution"></p>
+        </div>
+        <div class="case-box">
+          <h4 data-i18n="modal.sec3">負責項目與交付</h4>
+          <ul id="modalDeliverables"></ul>
+        </div>
+        <div class="case-box">
+          <h4 data-i18n="modal.sec4">設計亮點與商業價值</h4>
+          <p id="modalImpact"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Capability Skill Detail Modal -->
+  <div class="modal-backdrop" id="skillModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="glass-surface modal-sheet compact" data-spotlight>
+      <div class="modal-top">
+        <span class="sec-kicker" style="margin:0;" id="skillModalTag">01 / UI·UX &amp; DEV</span>
+        <button type="button" class="circle-btn" id="skillModalCloseBtn" aria-label="關閉視窗">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <path d="M3 3L11 11M11 3L3 11" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+      <h3 class="modal-title" id="skillModalTitle" style="margin-top:0;"></h3>
+      <p class="modal-lead" id="skillModalDesc" style="margin-bottom:0;"></p>
+      <div class="skill-modal-list" id="skillModalList"></div>
+      <a href="#portfolio" class="pill-btn sm" id="skillModalGoWork">
+        <span data-i18n="skillModal.cta">前往相關作品案例</span>
+        <svg class="arrow-icon" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ============================================================
+         1. HORIZONTAL-STRIPE PIXEL TYPOGRAPHY RENDERER
+         ============================================================ */
+      const GLYPHS = {
+        A: ['01111110','11000011','11000011','11111111','11000011','11000011','11000011'],
+        B: ['11111110','11000011','11000011','11111110','11000011','11000011','11111110'],
+        C: ['01111110','11000011','11000000','11000000','11000000','11000011','01111110'],
+        D: ['11111100','11000110','11000011','11000011','11000011','11000110','11111100'],
+        E: ['11111111','11000000','11000000','11111100','11000000','11000000','11111111'],
+        F: ['11111111','11000000','11000000','11111100','11000000','11000000','11000000'],
+        G: ['01111110','11000011','11000000','11001111','11000011','11000011','01111110'],
+        H: ['11000011','11000011','11000011','11111111','11000011','11000011','11000011'],
+        I: ['111111','001100','001100','001100','001100','001100','111111'],
+        J: ['00111111','00000110','00000110','00000110','11000110','11000110','01111100'],
+        L: ['11000000','11000000','11000000','11000000','11000000','11000000','11111111'],
+        M: ['110000011','111000111','111101111','110111011','110010011','110000011','110000011'],
+        N: ['11000011','11100011','11110011','11011011','11001111','11000111','11000011'],
+        O: ['01111110','11000011','11000011','11000011','11000011','11000011','01111110'],
+        R: ['11111110','11000011','11000011','11111110','11001100','11000110','11000011'],
+        S: ['01111111','11000000','11000000','01111110','00000011','00000011','11111110'],
+        T: ['11111111','00011000','00011000','00011000','00011000','00011000','00011000'],
+        U: ['11000011','11000011','11000011','11000011','11000011','11000011','01111110'],
+        X: ['11000011','01100110','00111100','00011000','00111100','01100110','11000011'],
+        Y: ['11000011','11000011','01100110','00111100','00011000','00011000','00011000'],
+        '/': ['000011','000110','000110','001100','011000','011000','110000']
+      };
+
+      function createScanlineTextSVG(text, opts) {
+        const cellW = opts.cellW || 7.2;
+        const rowPitch = opts.rowPitch || 10.6;
+        const barH = opts.barH || 6.4;
+        const letterGap = opts.letterGap || 14;
+        const spaceWidth = opts.spaceWidth || 30;
+        const radius = opts.radius || 0.9;
+
+        let cursorX = 0;
+        const rects = [];
+
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          if (ch === ' ') {
+            cursorX += spaceWidth;
+            continue;
+          }
+          const rows = GLYPHS[ch];
+          if (!rows) continue;
+          const cols = rows[0].length;
+          for (let r = 0; r < rows.length; r++) {
+            const row = rows[r];
+            let start = -1;
+            for (let c = 0; c <= cols; c++) {
+              const filled = c < cols && row[c] === '1';
+              if (filled && start === -1) start = c;
+              else if (!filled && start !== -1) {
+                const x = cursorX + start * cellW;
+                const y = r * rowPitch;
+                const w = (c - start) * cellW;
+                rects.push(`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${barH.toFixed(1)}" rx="${radius}" />`);
+                start = -1;
+              }
+            }
+          }
+          cursorX += cols * cellW + letterGap;
+        }
+
+        const totalW = Math.max(1, cursorX - letterGap);
+        const totalH = 6 * rowPitch + barH;
+        return `<svg viewBox="0 0 ${totalW.toFixed(1)} ${totalH.toFixed(1)}" fill="none" xmlns="http://www.w3.org/2000/svg" role="presentation">${rects.join('')}</svg>`;
+      }
+
+      document.getElementById('logoWordmark').innerHTML = createScanlineTextSVG('JERRY LIN', {
+        cellW: 5.4,
+        rowPitch: 8.6,
+        barH: 5.7,
+        letterGap: 10,
+        spaceWidth: 22,
+        radius: 0.8
+      }).replace(/<rect /g, '<rect fill="#e8f0fa" ');
+
+      document.getElementById('heroWordRow1').innerHTML = createScanlineTextSVG('JERRY LIN', {
+        cellW: 6.8,
+        rowPitch: 10.6,
+        barH: 6.4,
+        letterGap: 13,
+        spaceWidth: 28,
+        radius: 0.9
+      });
+
+      document.getElementById('heroWordRow2').innerHTML = createScanlineTextSVG('UI/UX DESIGN', {
+        cellW: 6.8,
+        rowPitch: 10.6,
+        barH: 6.4,
+        letterGap: 13,
+        spaceWidth: 28,
+        radius: 0.9
+      });
+
+      /* ============================================================
+         2. BILINGUAL RESUME & PORTFOLIO DATA (ZH / EN)
+         ============================================================ */
+      const I18N = {
+        zh: {
+          'nav.capabilities': '核心專長',
+          'nav.portfolio': '精選作品',
+          'nav.experience': '工作經歷',
+          'nav.contact': '願景與聯絡',
+          'hero.cardKicker': '林孝誠 JERRY LIN / UI·UX DESIGNER',
+          'hero.resumeBtn': '下載履歷 PDF',
+          'hero.roleBadge': '林孝誠 · 資深 UI/UX 設計師 × 數位行銷視覺企劃',
+          'hero.subtitle': '專注多平台 UI/UX 系統架構、RWD 響應式網頁、高轉換電商視覺、商業攝影與 AI 自動化工作流。',
+          'hero.exploreBtn': '瀏覽精選作品集',
+          'stmt.l1a': '專注 UI/UX 系統',
+          'stmt.l1b': '將大膽想法',
+          'stmt.l2': '轉化為具辨識度的數位產品',
+          'stmt.l3a': '與',
+          'stmt.l3b': '高轉換商業視覺',
+          'stmt.l3c': '體驗。',
+          'lens.tab1': '01 產品 UI/UX 視角',
+          'lens.tab2': '02 商業轉換視角',
+          'lens.tab3': '03 視覺敘事與 AI',
+          'portfolio.title': '精選作品集',
+          'portfolio.desc': '點擊任一作品卡片即可檢視完整案例背景、設計策略、交付項目與多張實景輪播。',
+          'portfolio.pdfBtn': '精選作品集 PDF',
+          'portfolio.overviewBtn': '作品集總覽',
+          'filter.all': '全部作品',
+          'filter.uiux': 'UI/UX 介面',
+          'filter.web': '網頁視覺',
+          'filter.graphic': '平面與攝影',
+          'filter.art': '插畫角色',
+          'work.viewDetail': '查看案例 →',
+          'work.photosCount': '張實景',
+          'exp.title': '專業工作經歷',
+          'exp.desc': '橫跨軟體系統整合、跨國遊戲平台、精品零售、大型醫療衛教與數位教育科技（完整時間軸詳見履歷 PDF）。',
+          'hl.title': '跨職能實戰亮點',
+          'vision.title': 'My Vision',
+          'vision.kicker': 'NO FIXED FORM. NO LIMITS. · 9+ YEARS EXPERIENCE',
+          'vision.body': '樹德科技大學動畫與遊戲設計系畢業。我相信最好的設計從不拘泥於單一形式——透過 Design System 工程思維、商業轉換數據與 AI 自動化工作流，將藝術敘事與互動體驗深度融合，為每個產品打造超越期待的數位價值。',
+          'contact.send': '寄送 Email',
+          'contact.copy': '複製信箱',
+          'contact.resume': '履歷 PDF',
+          'contact.portfolio': '作品集 PDF',
+          'modal.prevWork': '上一件',
+          'modal.nextWork': '下一件',
+          'modal.sec1': '專案背景與挑戰',
+          'modal.sec2': '設計策略與解決方案',
+          'modal.sec3': '負責項目與交付',
+          'modal.sec4': '設計亮點與商業價值',
+          'skillModal.cta': '前往相關作品案例',
+          'toast.copied': '已複製聯絡信箱：a65756751@yahoo.com.tw'
+        },
+        en: {
+          'nav.capabilities': 'CAPABILITIES',
+          'nav.portfolio': 'PORTFOLIO',
+          'nav.experience': 'EXPERIENCE',
+          'nav.contact': 'VISION & CONTACT',
+          'hero.cardKicker': 'JERRY LIN / SENIOR UI·UX DESIGNER',
+          'hero.resumeBtn': 'RESUME PDF',
+          'hero.roleBadge': 'SENIOR UI/UX DESIGNER & DIGITAL VISUAL STRATEGIST',
+          'hero.subtitle': 'Multi-platform UI/UX architecture, responsive web design, e-commerce conversion pages, commercial photography & AI workflows.',
+          'hero.exploreBtn': 'EXPLORE WORK',
+          'stmt.l1a': 'TRANSFORMING',
+          'stmt.l1b': 'BOLD IDEAS',
+          'stmt.l2': 'INTO SCALABLE UI/UX SYSTEMS',
+          'stmt.l3a': 'AND',
+          'stmt.l3b': 'IMMERSIVE DIGITAL',
+          'stmt.l3c': 'EXPERIENCES.',
+          'lens.tab1': '01 Product UI/UX',
+          'lens.tab2': '02 Growth & CRO',
+          'lens.tab3': '03 Visual & AI',
+          'portfolio.title': 'Selected Portfolio',
+          'portfolio.desc': 'Select any project card to explore case-study context, design strategy, deliverables, and multi-image slides.',
+          'portfolio.pdfBtn': 'PORTFOLIO PDF',
+          'portfolio.overviewBtn': 'FULL ARCHIVE',
+          'filter.all': 'All Works',
+          'filter.uiux': 'UI/UX Design',
+          'filter.web': 'Web Visuals',
+          'filter.graphic': 'Print & Photo',
+          'filter.art': 'Illustration',
+          'work.viewDetail': 'Case Study →',
+          'work.photosCount': 'Images',
+          'exp.title': 'Professional Experience',
+          'exp.desc': 'Spanning enterprise software, global gaming platforms, boutique retail, healthcare events, and EdTech (full timeline in Resume PDF).',
+          'hl.title': 'Cross-Functional Highlights',
+          'vision.title': 'My Vision',
+          'vision.kicker': 'NO FIXED FORM. NO LIMITS. · 9+ YEARS EXPERIENCE',
+          'vision.body': 'B.A. in Animation & Game Design, Shu-Te University. I believe the best digital products never stay static—uniting Design System engineering rigor, conversion analytics, and AI workflows to craft experiences that move beyond the expected.',
+          'contact.send': 'Send Email',
+          'contact.copy': 'Copy Email',
+          'contact.resume': 'Resume PDF',
+          'contact.portfolio': 'Portfolio PDF',
+          'modal.prevWork': 'Prev',
+          'modal.nextWork': 'Next',
+          'modal.sec1': 'Context & Challenge',
+          'modal.sec2': 'Design Strategy & Solution',
+          'modal.sec3': 'Role & Deliverables',
+          'modal.sec4': 'Highlights & Business Impact',
+          'skillModal.cta': 'View Related Works',
+          'toast.copied': 'Email copied: a65756751@yahoo.com.tw'
+        }
+      };
+
+      const HERO_METRICS = [
+        {
+          num: '9+',
+          unit: 'YRS',
+          zh: '年跨領域設計實戰經驗<br />UI/UX 系統 × 數位行銷視覺',
+          en: 'YEARS CROSS-DISCIPLINARY CRAFT<br />UI/UX SYSTEMS × DIGITAL GROWTH'
+        },
+        {
+          num: '5+',
+          unit: 'YRS',
+          zh: '年跨國多平台 UI/UX 系統<br />WEB / iOS / ANDROID 實戰交付',
+          en: 'YEARS MULTI-PLATFORM UI/UX<br />WEB / iOS / ANDROID SYSTEMS'
+        },
+        {
+          num: '10K+',
+          unit: 'ASSETS',
+          zh: '互動課件與專案交付累積<br />1,000+ 人衛教視覺與 AI 流程',
+          en: 'INTERACTIVE COURSEWARE & ASSETS<br />1,000+ EVENT & AI WORKFLOWS'
+        }
+      ];
+
+      const CAPABILITIES_DATA = [
+        {
+          num: '01',
+          filter: 'uiux',
+          zh: {
+            tag: 'UI/UX & DEV',
+            title: '系統設計與<br />前端工程協作。',
+            desc: '以 Figma 元件庫、Auto Layout 與雙平台規範建立高一致性介面，熟悉 HTML/CSS/JS 協作。',
+            meta: '核心專長 · 5 項技能',
+            items: ['Figma（元件庫 / Auto Layout）', 'UI/UX 流程與資訊架構', 'RWD 響應式網頁設計', 'iOS / Android App 介面規範', 'HTML / CSS / JS 基礎協作']
+          },
+          en: {
+            tag: 'UI/UX & DEV',
+            title: 'SYSTEMS<br />THAT SCALE.',
+            desc: 'Figma component libraries, Auto Layout, responsive web architecture, and engineering-ready handoff.',
+            meta: 'Core Focus · 5 Skills',
+            items: ['Figma (Components / Auto Layout)', 'UI/UX Flows & Information Architecture', 'Responsive Web Design (RWD)', 'iOS / Android App Guidelines', 'HTML / CSS / JS Collaboration']
+          }
+        },
+        {
+          num: '02',
+          filter: 'graphic',
+          zh: {
+            tag: 'VISUAL & MOTION',
+            title: '視覺工藝、<br />攝影與動態。',
+            desc: '橫跨平面識別、Spine 2D 骨骼動態、AE/PR 影音剪輯、商業商品攝影與角色概念插畫。',
+            meta: '視覺加值 · 6 項技能',
+            items: ['Adobe Photoshop', 'Adobe Illustrator', 'Spine 2D 骨骼動態', 'After Effects / Premiere Pro', '商業商品攝影與光影修圖', '角色概念設計與電繪插畫']
+          },
+          en: {
+            tag: 'VISUAL & MOTION',
+            title: 'VISUALS<br />IN MOTION.',
+            desc: 'Brand craft, Spine 2D skeletal animation, AE/PR video editing, commercial photography, and character art.',
+            meta: 'Visual Edge · 6 Skills',
+            items: ['Adobe Photoshop', 'Adobe Illustrator', 'Spine 2D Skeletal Animation', 'After Effects / Premiere Pro', 'Commercial Product Photography', 'Character Concept & Illustration']
+          }
+        },
+        {
+          num: '03',
+          filter: 'all',
+          zh: {
+            tag: 'AI WORKFLOW',
+            title: 'AI 創作與<br />自動化賦能。',
+            desc: '整合主流生成式 AI 與 AI Agent 自動化工作流，在緊湊時程內兼顧美學品質與產出效率。',
+            meta: '效率賦能 · 6 項工具',
+            items: ['ChatGPT', 'Gemini', 'Claude', 'Midjourney', 'Figma AI', 'AI Agent 自動化工作流']
+          },
+          en: {
+            tag: 'AI WORKFLOW',
+            title: 'AI-POWERED<br />WORKFLOWS.',
+            desc: 'Combining generative AI tools and AI Agent automation to accelerate ideation, visuals, and prototyping.',
+            meta: 'Workflow Boost · 6 Tools',
+            items: ['ChatGPT', 'Gemini', 'Claude', 'Midjourney', 'Figma AI', 'AI Agent Automated Workflows']
+          }
+        },
+        {
+          num: '04',
+          filter: 'web',
+          zh: {
+            tag: 'GROWTH & CRO',
+            title: '數位行銷與<br />商業轉換。',
+            desc: '結合 Meta / Google 廣告投放與 GA 數據洞察，設計直擊痛點的高轉換電商長頁與活動漏斗。',
+            meta: '商業加值 · 5 項技能',
+            items: ['Meta Ads（FB / IG 廣告投放）', 'Google 關鍵字與聯播網廣告', 'Google Analytics 流量分析', '電商商品長頁與後台營運', 'LINE@ / 社群內容策略']
+          },
+          en: {
+            tag: 'GROWTH & CRO',
+            title: 'CREATIVITY<br />THAT CONVERTS.',
+            desc: 'Data-driven Meta & Google Ads insights paired with high-converting e-commerce pages and retention funnels.',
+            meta: 'Business Value · 5 Skills',
+            items: ['Meta Ads (FB / IG)', 'Google Search & Display Ads', 'Google Analytics Insights', 'E-Commerce Conversion & Ops', 'LINE@ / Social Content Strategy']
+          }
+        }
+      ];
+
+      const LENSES = {
+        zh: {
+          uiux: {
+            h: '以 Design System 與工程思維，打造高一致性且易維護的產品介面',
+            b: '熟悉 Figma 元件庫、Auto Layout 與雙平台規範，具備 HTML/CSS/JS 基礎與前後端工程師協作經驗，能精準拆解互動狀態並降低開發溝通成本。'
+          },
+          growth: {
+            h: '將設計與商業轉換數據綁定，讓視覺直接驅動點擊、留存與成交',
+            b: '具備 Meta / Google 廣告投放與 GA 數據分析實戰經驗，擅長從使用者決策心理出發設計電商長頁、活動入口與簽到留存機制。'
+          },
+          visual: {
+            h: '結合電影分鏡構圖、商品攝影與 AI 工作流，快速產出高質感品牌視覺',
+            b: '橫跨商業攝影棚拍、Spine 2D 動態骨架、角色插畫與主流 AI 輔助工具，能在緊湊時程內兼顧品牌質感與多媒體產出效率。'
+          }
+        },
+        en: {
+          uiux: {
+            h: 'Engineering-friendly UI/UX systems built for consistency and scale',
+            b: 'Proficient in Figma component libraries, Auto Layout, and cross-platform specs. Foundational HTML/CSS/JS knowledge ensures seamless handoff with developers.'
+          },
+          growth: {
+            h: 'Conversion-focused visuals backed by real marketing analytics',
+            b: 'Hands-on experience with Meta/Google Ads and GA analytics—designing landing pages, promotional funnels, and retention loops that drive measurable action.'
+          },
+          visual: {
+            h: 'Cinematic composition, product photography, and AI-accelerated craft',
+            b: 'Combining studio photography, Spine 2D motion, character illustration, and modern AI workflows to deliver polished brand assets at speed.'
+          }
+        }
+      };
+
+      const WORKS_DATA = [
+        {
+          id: 'w1',
+          category: 'uiux',
+          images: ['assets/works/w1-1.jpg'],
+          zh: {
+            catLabel: 'UI/UX 介面',
+            title: '多平台行動端產品 UI/UX 與雙主題系統設計',
+            summary: '規劃行動端首頁、個人中心、錢包與遊戲化每日簽到系統，建立深／淺雙主題設計規範與模組化元件。',
+            tags: ['Figma', 'Design System', 'Mobile UI/UX'],
+            challenge: '平台功能密集且涵蓋多國語系與多元支付入口，需在有限手機螢幕內維持清晰資訊層級，並兼顧新舊用戶操作習慣。',
+            solution: '建立模組化卡片格線與雙主題色彩變數，將高頻操作（首頁分類、儲值提領、簽到彈窗與公告中心）收斂為直覺底部導覽與階梯獎勵視覺。',
+            deliverables: ['深／淺雙主題首頁與個人中心 UI/UX', '錢包與多渠道金流介面規範', '7日／30日遊戲化簽到與公告彈窗流程', 'Figma 元件庫與工程切圖標註'],
+            impact: '顯著降低多端維護與開發溝通成本，並透過視覺化簽到進度條有效強化每日登入回訪動線。'
+          },
+          en: {
+            catLabel: 'UI/UX Design',
+            title: 'Multi-Platform Mobile App UI/UX & Dual-Theme System',
+            summary: 'Architected mobile home, profile, wallet, and gamified daily check-in flows with modular light/dark design systems.',
+            tags: ['Figma', 'Design System', 'Mobile UI/UX'],
+            challenge: 'Dense platform features, multiple locales, and payment flows had to stay scannable on small screens without overwhelming users.',
+            solution: 'Designed a modular card hierarchy and dual-theme token system, streamlining navigation, wallet transactions, and tiered check-in rewards.',
+            deliverables: ['Dual-theme Home & Profile UI/UX', 'Wallet & multi-channel payment screens', '7/30-day gamified check-in & notice modals', 'Figma component library & developer specs'],
+            impact: 'Reduced cross-platform engineering rework while boosting daily retention engagement through clear reward progression.'
+          }
+        },
+        {
+          id: 'w2',
+          category: 'web',
+          images: ['assets/works/w2-1.jpg', 'assets/works/w2-2.jpg'],
+          zh: {
+            catLabel: '網頁視覺',
+            title: 'AU 集團跨國形象官網與多語系活動專頁',
+            summary: '整合集團品牌官網、新聞中心、商務合作頁及跨語系（中文／越南語）高張力活動專頁與 Banner 系統。',
+            tags: ['品牌官網', '多語系活動頁', 'Banner 視覺'],
+            challenge: '集團同時面向 B2B 商務合作夥伴與 B2C 活動受眾，需兼顧企業權威形象與促銷活動的瞬間吸睛力。',
+            solution: '形象官網採穩重留白與數據里程碑卡片建立信任感；活動專頁則運用強對比視覺階層、明確階梯表格與即時 CTA 提升轉換。',
+            deliverables: ['集團形象官網（首頁／新聞／關於／合作）', '中／越雙語響應式活動專頁', '輪播 Banner 與 VIP 等級勳章圖標'],
+            impact: '統一品牌對外視覺語言，大幅縮短跨區域活動上線排程並維持一致的商業視覺水準。'
+          },
+          en: {
+            catLabel: 'Web Visuals',
+            title: 'AU Group Corporate Website & Multilingual Campaign Pages',
+            summary: 'Designed corporate pages (Home, News, Partnership) alongside high-impact multilingual promotional landing pages and banners.',
+            tags: ['Corporate Web', 'Multilingual LP', 'Campaign Banners'],
+            challenge: 'Balancing executive credibility for B2B partners with high-energy visual conversion for B2C seasonal campaigns.',
+            solution: 'Paired clean corporate milestone layouts with bold campaign headers, structured reward tables, and clear conversion CTAs.',
+            deliverables: ['Corporate website (Home, News, About, Partners)', 'Chinese & Vietnamese responsive event pages', 'Hero banners & VIP badge iconography'],
+            impact: 'Unified cross-regional brand identity and accelerated campaign production turnaround.'
+          }
+        },
+        {
+          id: 'w3',
+          category: 'web',
+          images: ['assets/works/w3-1.jpg', 'assets/works/w3-2.jpg'],
+          zh: {
+            catLabel: '網頁視覺',
+            title: 'Bowflex & Recoil 頂級健身器材電商長頁設計',
+            summary: '針對高單價進口健身器材打造高說服力電商商品詳情頁，融合紅點設計大獎背書、空間比較與場景訴求。',
+            tags: ['電商視覺', '銷售長頁', '轉換率優化'],
+            challenge: '高單價居家健身器材客單價高、決策週期長，單純條列硬體規格難以說服消費者下單。',
+            solution: '以消費者痛點切入（「14 分鐘燃燒 2.5 倍卡路里」、「零衝擊保護關節」、「極省佔地空間」），搭配暗黑科技感與實拍對比圖建立價值感。',
+            deliverables: ['Bowflex Max Trainer M5 完整銷售頁', 'Recoil S2 懸吊訓練系統電商視覺頁', '檔期促銷輪播圖與折扣廣告素材'],
+            impact: '清楚傳遞高單價商品核心差異化賣點，有效縮短顧客線上諮詢與下單決策路徑。'
+          },
+          en: {
+            catLabel: 'Web Visuals',
+            title: 'Bowflex & Recoil High-Ticket Fitness E-Commerce Pages',
+            summary: 'Crafted persuasive long-form e-commerce product pages highlighting Red Dot Award credentials, ergonomics, and compact home fit.',
+            tags: ['E-Commerce', 'Sales Funnel', 'CRO Design'],
+            challenge: 'Premium home fitness equipment faces long buying cycles where raw technical specs fail to convert shoppers.',
+            solution: 'Structured storytelling around user outcomes (2.5x calorie burn, joint-friendly impact, small footprint) with crisp editorial contrast.',
+            deliverables: ['Bowflex Max Trainer M5 product detail page', 'Recoil S2 suspension trainer e-commerce layout', 'Seasonal promo banners & ad creatives'],
+            impact: 'Elevated perceived product value and clarified key differentiators to streamline online purchase decisions.'
+          }
+        },
+        {
+          id: 'w4',
+          category: 'uiux',
+          images: ['assets/works/w4-1.jpg', 'assets/works/w4-2.jpg', 'assets/works/w4-3.jpg'],
+          zh: {
+            catLabel: 'UI/UX 介面',
+            title: 'Ginipad 智慧學校 & 巨師庫 10,000+ 互動課件平台',
+            summary: '設計跨國教育科技平台註冊開通流程、新手任務引導、萬本互動課件／電子大書介面與超腦麥斯電商購物車。',
+            tags: ['EdTech UI/UX', '遊戲化引導', 'O2O 平台'],
+            challenge: '平台涵蓋學校端創校註冊、老師備課與兒童學習三種角色，需將複雜教學資源轉化為直覺有趣的學習入口。',
+            solution: '導入清晰的分齡課件篩選器、遊戲模板庫視覺化卡片，並設計「登入任務」與「巨幣獎勵」引導流程降低新手流失率。',
+            deliverables: ['Ginipad 創校註冊／登入／回饋全流程 UI/UX', '巨師庫課件中心與電子大書介面', '新手引導任務流程與超腦麥斯教具商城'],
+            impact: '成功串聯 10,000+ 線上互動資源的瀏覽動線，讓老師與家長能快速上手並完成帳號啟用。'
+          },
+          en: {
+            catLabel: 'UI/UX Design',
+            title: 'Ginipad Smart School & 10,000+ Courseware EdTech Platform',
+            summary: 'Designed onboarding flows, gamified mission screens, interactive e-book libraries, and educational storefront interfaces.',
+            tags: ['EdTech UI/UX', 'Gamified Onboarding', 'O2O Platform'],
+            challenge: 'Serving schools, teachers, and young learners simultaneously required turning massive curriculum libraries into an approachable experience.',
+            solution: 'Built age-filtered courseware browsing, visual game-template directories, and a coin-reward onboarding flow to guide first-time users.',
+            deliverables: ['Ginipad registration, login & feedback UI/UX', 'Interactive courseware & E-book library UI', 'Gamified onboarding tasks & ed-commerce storefront'],
+            impact: 'Streamlined discovery across 10,000+ learning assets and improved new-account activation flow.'
+          }
+        },
+        {
+          id: 'w5',
+          category: 'uiux',
+          images: ['assets/works/w5-1.jpg'],
+          zh: {
+            catLabel: 'UI/UX 介面',
+            title: '無恩咖啡 RWD 行動官網 & 兒童英語遊戲 APP UI/UX',
+            summary: '橫跨精品咖啡品牌行動端 RWD 網頁與幼兒互動英語學習遊戲地圖、關卡選單及啟動頁設計。',
+            tags: ['RWD 響應式', 'Game UI/UX', 'Mobile First'],
+            challenge: '同時面對成年消費者的極簡閱讀需求與幼兒遊戲化學習的高互動回饋需求，視覺語彙截然不同。',
+            solution: '無恩咖啡以溫潤留白與清晰餐點／分店卡片優化單手瀏覽；英語學習 APP 則採高飽和互動地圖與大按鈕觸控熱區降低誤觸。',
+            deliverables: ['無恩咖啡行動端 RWD 品牌與餐點頁', 'Discovery English 兒童遊戲關卡地圖 UI/UX', '多款行動端 APP 品牌啟動頁（Splash Screen）'],
+            impact: '展現跨品類、跨年齡層的 UI/UX 風格駕馭力，兼顧行動端觸控人因與品牌辨識度。'
+          },
+          en: {
+            catLabel: 'UI/UX Design',
+            title: 'UN Coffee Mobile RWD & Kids English Learning Game UI/UX',
+            summary: 'Spanning minimalist mobile-first cafe web design and playful interactive game-map UI/UX for early-childhood English learning.',
+            tags: ['RWD Web', 'Game UI/UX', 'Mobile First'],
+            challenge: 'Adapting interaction patterns across two opposite audiences: adult mobile diners and young children learning via play.',
+            solution: 'Crafted calm, thumb-friendly editorial cards for UN Coffee, paired with vibrant touch-safe level maps and clear progress cues for the kids app.',
+            deliverables: ['UN Coffee responsive mobile brand & menu pages', 'Discovery English game map & stage UI/UX', 'Mobile app splash screen collection'],
+            impact: 'Demonstrated strong stylistic versatility while prioritizing ergonomic mobile usability.'
+          }
+        },
+        {
+          id: 'w6',
+          category: 'graphic',
+          images: ['assets/works/w6-1.jpg'],
+          zh: {
+            catLabel: '平面與攝影',
+            title: 'Bear Fit 熊熊來運動 品牌視覺與全通路行銷物',
+            summary: '從 0 建置自然系健身房品牌線上線下視覺體系，涵蓋名片、新手村活動 DM、飲品菜單、體驗券與商用器材型錄。',
+            tags: ['品牌識別', '平面印刷', '社群行銷'],
+            challenge: '全新健身房品牌需打破傳統重訓館的距離感，在開幕與週年慶期間快速吸引健身新手進館體驗。',
+            solution: '發展親切的熊熊造型識別與「健身房的新手村計畫」RPG 主題企劃，並為高階 TITAN 系列器材設計極簡黑金商用型錄。',
+            deliverables: ['熊頭造型名片、5日體驗券與輕食飲品菜單', '開幕／週年慶／新手村系列海報與傳單', 'TITAN 頂級商用健身器材商品型錄', 'FB / IG / LINE 節慶與團報社群圖'],
+            impact: '從零建構一致的品牌記憶點，成功串聯線下實體傳單與線上社群廣告導流。'
+          },
+          en: {
+            catLabel: 'Print & Photo',
+            title: 'Bear Fit Gym Brand Identity & Omnichannel Print Collateral',
+            summary: 'Built a complete offline-to-online brand visual suite from scratch: die-cut cards, RPG-themed flyers, menus, and equipment catalogs.',
+            tags: ['Brand Identity', 'Print Design', 'Social Ads'],
+            challenge: 'Launching a new fitness brand that feels welcoming to beginners while still showcasing commercial-grade equipment quality.',
+            solution: 'Created a friendly mascot identity and gamified Beginner Village campaign collateral alongside sleek dark-editorial TITAN equipment catalogs.',
+            deliverables: ['Die-cut business cards, 5-day passes & cafe menus', 'Grand opening, anniversary & campaign flyers', 'TITAN commercial equipment catalog', 'FB/IG/LINE social marketing visuals'],
+            impact: 'Established a cohesive local brand presence bridging offline print distribution with digital ad campaigns.'
+          }
+        },
+        {
+          id: 'w7',
+          category: 'graphic',
+          images: ['assets/works/w7-1.jpg'],
+          zh: {
+            catLabel: '平面與攝影',
+            title: '精品眼鏡商業攝影與品牌質感影像企劃',
+            summary: '統籌 ROAV 摺疊墨鏡、手工無框眼鏡與人像穿搭拍攝，獨立完成場景陳列、自然光／棚燈控光與商業修圖調色。',
+            tags: ['商業攝影', '光影構圖', '影像後製'],
+            challenge: '眼鏡鏡片極易產生雜亂反光，且細緻金屬鏡腳與結構工藝難以用一般隨手拍呈現高級質感。',
+            solution: '運用石材、原木盒、暖燭光與斜射日光控制鏡面折射，結合微距手部組裝特寫與度假感人像穿搭，完整展現品牌工藝與配戴氛圍。',
+            deliverables: ['ROAV 摺疊墨鏡情境組圖與自然光影特寫', '精品無框眼鏡暖調工藝靜物攝影', '結構細節微距拍攝與時尚人像穿搭照'],
+            impact: '直接用於官方社群與 Meta 廣告投放，大幅拉升商品高級感與廣告點擊互動表現。'
+          },
+          en: {
+            catLabel: 'Print & Photo',
+            title: 'Boutique Eyewear Commercial Photography & Visual Direction',
+            summary: 'Directed styling, lighting, macro shooting, and color grading for ROAV folding sunglasses, rimless frames, and lifestyle portraits.',
+            tags: ['Product Photo', 'Lighting', 'Retouching'],
+            challenge: 'Controlling lens glare and highlighting delicate hinge craftsmanship for high-end eyewear online marketing.',
+            solution: 'Styled natural stone, wood, warm candlelight, and crisp sunlight shadows alongside hands-on detail macros and resort-style portraits.',
+            deliverables: ['ROAV sunglasses flat-lay & sunlight shadow series', 'Warm studio still-life for rimless eyewear', 'Hinge craftsmanship macros & lifestyle portraits'],
+            impact: 'Elevated brand luxury perception across social media and Meta ad creatives.'
+          }
+        },
+        {
+          id: 'w8',
+          category: 'art',
+          images: ['assets/works/w8-1.jpg', 'assets/works/w8-2.jpg'],
+          zh: {
+            catLabel: '插畫角色',
+            title: '原創角色概念設計、三視圖與遊戲美術資產',
+            summary: '源自遊戲美術與動畫科班底蘊，涵蓋角色三視圖設定、表情頭像、趣味二創插畫、遊戲道具圖標與 ZBrush 3D 基礎。',
+            tags: ['角色設定', '遊戲美術', 'Spine 2D / 插畫'],
+            challenge: '在數位產品與遊戲化企劃中，常需要具備辨識度且能延伸至動態骨骼或 3D 製作的原創視覺角色。',
+            solution: '從剪影辨識度與色彩分層出發，繪製正面／側面／背面標準三視圖與高識別度遊戲道具 Icon，並能銜接 Spine 2D 動態製作。',
+            deliverables: ['原創角色標準三視圖（正／背／側）', '多風格角色頭像與趣味插畫創作', '遊戲道具圖標與概念立繪'],
+            impact: '讓 UI/UX 設計不只停留在排版層次，更能為遊戲與品牌注入獨一無二的角色生命力。'
+          },
+          en: {
+            catLabel: 'Illustration',
+            title: 'Character Concept Art, Turnarounds & Game Assets',
+            summary: 'Rooted in animation & game design training—spanning 3-view character sheets, expressive portraits, game item icons, and Spine 2D readiness.',
+            tags: ['Character Art', 'Game Assets', 'Spine 2D'],
+            challenge: 'Creating distinctive visual characters and icons for gamified products that can transition smoothly into animation or 3D pipelines.',
+            solution: 'Designed clear silhouettes and color-coded 3-view turnarounds, expressive avatars, and readable game item icons ready for Spine 2D rigging.',
+            deliverables: ['Original character 3-view turnaround sheets', 'Stylized character portraits & illustrations', 'Game item icons & concept art'],
+            impact: 'Enriches UI/UX design with authentic art direction and bespoke character storytelling.'
+          }
+        }
+      ];
+
+      const EXPERIENCES_DATA = [
+        {
+          zh: {
+            role: 'UI/UX 設計師',
+            duration: '約 1.5+ 年',
+            company: '維林軟體有限公司 · 電腦系統整合服務業（台北市內湖區）',
+            bullets: [
+              '主導企業級軟體與 Web 介面系統化規劃，運用 Figma 建立可複用元件庫（Auto Layout / Design Tokens），確保跨模組視覺與互動一致性。',
+              '優化系統操作動線與資訊層級，並與前後端工程師緊密對接切圖與狀態規範，降低開發溝通與返工成本。',
+              '支援品牌數位行銷活動視覺與高轉換活動頁設計，同步提升產品專業形象與使用者互動率。'
+            ]
+          },
+          en: {
+            role: 'UI/UX Designer',
+            duration: '~1.5+ yrs',
+            company: 'Weilin Software Co., Ltd. · IT System Integration (Neihu, Taipei)',
+            bullets: [
+              'Led UI/UX design for enterprise software and web platforms, establishing reusable Figma component libraries and Design Tokens for cross-module consistency.',
+              'Streamlined user workflows and information hierarchy, partnering closely with front-end/back-end engineers to reduce handoff friction.',
+              'Delivered digital campaign visuals and landing pages to strengthen brand presence and user engagement.'
+            ]
+          }
+        },
+        {
+          zh: {
+            role: '資深 UI/UX 設計師',
+            duration: '5+ 年',
+            company: 'AU 全球遊戲科技有限公司 · 網際網路相關業（台北市信義區）',
+            bullets: [
+              '長期主導跨平台（Web / iOS / Android）產品 UI/UX 改版與深／淺雙主題設計系統維護，獨立完成首頁、個人中心、錢包與遊戲化簽到核心流程。',
+              '設計跨國形象官網及多語系（中／越）高轉換活動頁、輪播 Banner 與 VIP 勳章圖標系統，支撐高頻率營運活動上線。',
+              '深入研究玩家互動心理與任務留存機制，與網頁及遊戲工程團隊長期協作，穩定交付大型功能模組。'
+            ]
+          },
+          en: {
+            role: 'Senior UI/UX Designer',
+            duration: '5+ yrs',
+            company: 'AU Global Gaming Technology · Internet & Gaming (Xinyi, Taipei)',
+            bullets: [
+              'Spearheaded cross-platform (Web/iOS/Android) UI/UX redesigns and dual-theme design systems covering Home, Profile, Wallet, and gamified check-in flows.',
+              'Created corporate websites, multilingual (ZH/VI) campaign landing pages, banners, and VIP icon sets supporting rapid marketing cadence.',
+              'Applied player psychology and retention mechanics while collaborating closely with web and game engineers.'
+            ]
+          }
+        },
+        {
+          zh: {
+            role: '網路行銷與視覺企劃',
+            duration: '約 5 年',
+            company: '保視力專業眼鏡 · 精品眼鏡零售業（台北市信義區）',
+            bullets: [
+              '操盤 Facebook Ads Manager 廣告優化與 Google Analytics 流量行為分析，依數據迭代視覺素材與文案，持續提升點擊與門市諮詢。',
+              '獨立統籌精品眼鏡商品攝影、燈光構圖、人像穿搭拍攝與商業修圖，顯著拉升品牌高級感。',
+              '規劃多檔季節行銷活動與 Facebook / IG / LINE@ 社群內容經營。'
+            ]
+          },
+          en: {
+            role: 'Digital Marketing & Visual Specialist',
+            duration: '~5 yrs',
+            company: 'Baoshili Optical · Boutique Eyewear Retail (Xinyi, Taipei)',
+            bullets: [
+              'Managed Facebook Ads Manager optimization and Google Analytics tracking, iterating visuals and copy via data to lift CTR and inquiries.',
+              'Directed boutique eyewear studio photography, lighting, lifestyle shoots, and retouching to elevate brand prestige.',
+              'Executed seasonal campaigns and community engagement across Facebook, Instagram, and LINE@.'
+            ]
+          }
+        },
+        {
+          zh: {
+            role: '網路行銷與影音視覺企劃',
+            duration: '大型專案',
+            company: '臺大醫院楓城泌尿學會 · 醫療保健服務業（台北市中正區）',
+            bullets: [
+              '參與臺大醫院千人大型衛教活動宣傳設計與執行，負責活動主視覺完稿與線下／線上整合推廣。',
+              '負責衛教影片拍攝進度掌控與 Premiere Pro / After Effects 後製剪輯、調色與畫面合成。',
+              '經營 Facebook 與 LINE@ 社群並透過 GA 數據追蹤優化健康內容觸及率。'
+            ]
+          },
+          en: {
+            role: 'Digital Marketing & Video Specialist',
+            duration: 'Major Event',
+            company: 'NTUH Maple City Urology Association · Healthcare (Taipei)',
+            bullets: [
+              'Designed promotional visuals and campaign assets for a 1,000+ attendee medical health education event at National Taiwan University Hospital.',
+              'Coordinated video production schedules and executed editing, color grading, and compositing in Premiere Pro and After Effects.',
+              'Managed Facebook/LINE@ community channels and monitored audience behavior via Google Analytics.'
+            ]
+          }
+        },
+        {
+          zh: {
+            role: '網路行銷企劃暨電商視覺設計',
+            duration: '約 1.5+ 年',
+            company: '三普健康生活世界 · 健身品牌與器材代理（高雄市）',
+            bullets: [
+              '從 0 建置健身房品牌（Bear Fit）網路行銷體系與全通路視覺物（名片、傳單、菜單、商用器材型錄）。',
+              '負責 Bowflex、Recoil 等高單價進口健身器材電商長頁視覺、商品文案撰寫與平台後台營運管理。',
+              '操作 Meta Ads Manager 廣告投放與 GA 成效追蹤，整合社群與電商銷售漏斗。'
+            ]
+          },
+          en: {
+            role: 'Marketing Planner & E-Commerce Designer',
+            duration: '~1.5+ yrs',
+            company: 'Sunpro Health World · Fitness Brand & Retail (Kaohsiung)',
+            bullets: [
+              'Built Bear Fit gym digital marketing system and full brand collateral (cards, flyers, menus, catalogs) from the ground up.',
+              'Designed high-converting e-commerce sales pages and managed storefront operations for Bowflex and Recoil equipment.',
+              'Operated Meta Ads campaigns and GA analytics to connect social traffic with e-commerce conversions.'
+            ]
+          }
+        },
+        {
+          zh: {
+            role: '行銷美術暨 UI/UX 網頁設計師',
+            duration: '約 1 年',
+            company: '京尼教育科技 · 數位教育出版業（高雄市）',
+            bullets: [
+              '參與跨區域 O2O 教育平台（Ginipad / 巨師庫）流程規劃，設計 RWD 響應式網頁與兒童學習 App UI/UX。',
+              '負責官網視覺設計、遊戲企劃發想、活動 Banner、平面文宣及影片後製剪輯。',
+              '執行 Facebook 與 Google 關鍵字／聯播網廣告投放與成效分析。'
+            ]
+          },
+          en: {
+            role: 'Marketing Artist & UI/UX Web Designer',
+            duration: '~1 yr',
+            company: 'Gini Education Tech · Digital Publishing (Kaohsiung)',
+            bullets: [
+              'Contributed to cross-regional O2O EdTech platform flows (Ginipad), designing RWD web portals and interactive kids learning app UI/UX.',
+              'Delivered brand website visuals, game concept ideation, promotional banners, print collateral, and video post-production.',
+              'Executed Facebook and Google Search/Display ad campaigns with performance tracking.'
+            ]
+          }
+        }
+      ];
+
+      const HIGHLIGHTS_DATA = {
+        zh: [
+          '曾獨立撰寫簡報教材，向董事長與 8 位高階主管簡報網路行銷如何影響群眾決策。',
+          '擔任 UI/UX 設計專案組長，帶領 8 人跨職能團隊如期完成完整系統原型與交付。',
+          '跨足遊戲系統研究、電影分鏡與心理諮商領域，擅長從情感與決策心理優化產品體驗。',
+          '具備丙級工業配線技術士證照與電機系修課背景，對邏輯系統與工程端協作具備高度敏銳度。'
+        ],
+        en: [
+          'Authored and presented digital marketing strategy briefings directly to a Chairman and 8 C-level executives.',
+          'Led an 8-member UI/UX project team as Team Leader to deliver full interactive prototypes on schedule.',
+          'Combines game system analysis, cinematic framing, and psychology studies to craft empathetic user journeys.',
+          'Technical background in electrical engineering & certified wiring technician, strengthening logical developer collaboration.'
+        ]
+      };
+
+      /* ============================================================
+         3. APPLICATION STATE & RENDERERS
+         ============================================================ */
+      let currentLang = 'zh';
+      let currentFilter = 'all';
+      let currentLens = 'uiux';
+      let metricIdx = 0;
+      let activeWorkIdx = 0;
+      let currentSlideIdx = 0;
+      let toastTimer = null;
+
+      try {
+        const saved = localStorage.getItem('jerry_web2_lang');
+        if (saved === 'en' || saved === 'zh') currentLang = saved;
+      } catch (e) {}
+
+      const t = (key) => (I18N[currentLang] && I18N[currentLang][key]) || I18N.zh[key] || key;
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function bindSpotlights(root) {
+        (root || document).querySelectorAll('[data-spotlight]').forEach((el) => {
+          if (el.dataset.spotBound) return;
+          el.dataset.spotBound = '1';
+          el.addEventListener('pointermove', (e) => {
+            const rect = el.getBoundingClientRect();
+            el.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+            el.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+          });
+        });
+      }
+
+      function renderHeroMetric(animate) {
+        const item = HERO_METRICS[metricIdx];
+        const numEl = document.getElementById('counterNum');
+        const unitEl = document.getElementById('counterUnit');
+        const capEl = document.getElementById('counterCaption');
+        document.querySelectorAll('.metric-dot').forEach((dot, i) => {
+          dot.classList.toggle('active', i === metricIdx);
+        });
+
+        const apply = () => {
+          numEl.textContent = item.num;
+          unitEl.textContent = item.unit;
+          capEl.innerHTML = item[currentLang];
+        };
+
+        if (!animate) {
+          apply();
+          return;
+        }
+        numEl.style.opacity = '0';
+        unitEl.style.opacity = '0';
+        capEl.style.opacity = '0';
+        setTimeout(() => {
+          apply();
+          numEl.style.opacity = '1';
+          unitEl.style.opacity = '1';
+          capEl.style.opacity = '1';
+        }, 190);
+      }
+
+      function renderCapabilities() {
+        const grid = document.getElementById('capabilitiesGrid');
+        grid.innerHTML = '';
+        CAPABILITIES_DATA.forEach((cap, idx) => {
+          const d = cap[currentLang];
+          const card = document.createElement('article');
+          card.className = 'glass-surface service-card';
+          card.setAttribute('data-spotlight', '');
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('role', 'button');
+          card.innerHTML = `
+            <div class="service-card-top">
+              <span>${cap.num}</span>
+              <span>${d.tag}</span>
+            </div>
+            <h3 class="service-card-title">${d.title}</h3>
+            <p class="service-card-desc">${d.desc}</p>
+            <div class="service-card-footer">
+              <span class="service-card-meta">${d.meta}</span>
+              <span class="circle-btn" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </div>
+          `;
+          card.addEventListener('click', () => openSkillModal(idx));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openSkillModal(idx);
+            }
+          });
+          grid.appendChild(card);
+        });
+        bindSpotlights(grid);
+      }
+
+      function renderLens() {
+        const data = LENSES[currentLang][currentLens] || LENSES[currentLang].uiux;
+        document.getElementById('lensHeadline').textContent = data.h;
+        document.getElementById('lensBody').textContent = data.b;
+        document.querySelectorAll('.lens-tabs button').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.lens === currentLens);
+        });
+      }
+
+      function renderWorks() {
+        const grid = document.getElementById('worksGrid');
+        grid.innerHTML = '';
+        const list = WORKS_DATA.filter((w) => currentFilter === 'all' || w.category === currentFilter);
+
+        list.forEach((work) => {
+          const d = work[currentLang];
+          const realIdx = WORKS_DATA.findIndex((item) => item.id === work.id);
+          const card = document.createElement('article');
+          card.className = 'glass-surface work-card';
+          card.setAttribute('data-spotlight', '');
+          card.setAttribute('tabindex', '0');
+          card.setAttribute('role', 'button');
+          card.setAttribute('aria-label', d.title);
+
+          const tagsHtml = d.tags.map((tg) => `<span class="tag-chip">${tg}</span>`).join('');
+          card.innerHTML = `
+            <div class="work-cover">
+              <img src="${work.images[0]}" alt="${d.title}" loading="lazy" />
+              <div class="work-badges">
+                <span class="work-badge">${d.catLabel}</span>
+                <span class="work-badge">${work.images.length} ${t('work.photosCount')}</span>
+              </div>
+            </div>
+            <div class="work-body">
+              <h3 class="work-title">${d.title}</h3>
+              <p class="work-summary">${d.summary}</p>
+              <div class="work-footer">
+                <div class="work-tags">${tagsHtml}</div>
+                <span class="work-cta-link">${t('work.viewDetail')}</span>
+              </div>
+            </div>
+          `;
+          card.addEventListener('click', () => openWorkModal(realIdx));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openWorkModal(realIdx);
+            }
+          });
+          grid.appendChild(card);
+        });
+        bindSpotlights(grid);
+      }
+
+      function renderExperiences() {
+        const stack = document.getElementById('expStack');
+        const openIndices = new Set();
+        stack.querySelectorAll('.exp-item.open').forEach((el) => openIndices.add(Number(el.dataset.idx)));
+        if (stack.children.length === 0) openIndices.add(0);
+
+        stack.innerHTML = '';
+        EXPERIENCES_DATA.forEach((exp, idx) => {
+          const d = exp[currentLang];
+          const isOpen = openIndices.has(idx);
+          const item = document.createElement('article');
+          item.className = 'glass-surface exp-item' + (isOpen ? ' open' : '');
+          item.dataset.idx = idx;
+          item.setAttribute('data-spotlight', '');
+
+          const bulletsHtml = d.bullets.map((b) => `<li>${b}</li>`).join('');
+          item.innerHTML = `
+            <button type="button" class="exp-head" aria-expanded="${isOpen ? 'true' : 'false'}">
+              <div>
+                <div class="exp-role-row">
+                  <h3 class="exp-role">${d.role}</h3>
+                  <span class="exp-duration">${d.duration}</span>
+                </div>
+                <div class="exp-company">${d.company}</div>
+              </div>
+              <span class="exp-toggle-icon" aria-hidden="true">
+                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4">
+                  <path d="M7 2.5V11.5M2.5 7H11.5" stroke-linecap="round" />
+                </svg>
+              </span>
+            </button>
+            <div class="exp-details">
+              <ul class="exp-list">${bulletsHtml}</ul>
+            </div>
+          `;
+          const headBtn = item.querySelector('.exp-head');
+          headBtn.addEventListener('click', () => {
+            const nowOpen = item.classList.toggle('open');
+            headBtn.setAttribute('aria-expanded', nowOpen ? 'true' : 'false');
+          });
+          stack.appendChild(item);
+        });
+
+        const hlGrid = document.getElementById('highlightsGrid');
+        hlGrid.innerHTML = HIGHLIGHTS_DATA[currentLang].map(
+          (text) => `<div class="hl-item"><span class="hl-dot"></span><span>${text}</span></div>`
+        ).join('');
+
+        bindSpotlights(stack);
+      }
+
+      function applyLanguage() {
+        document.documentElement.lang = currentLang === 'en' ? 'en' : 'zh-Hant';
+        document.getElementById('langToggle').textContent = currentLang === 'zh' ? 'EN' : '中';
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (I18N[currentLang][key] !== undefined) {
+            el.textContent = I18N[currentLang][key];
+          }
+        });
+
+        renderHeroMetric(false);
+        renderCapabilities();
+        renderLens();
+        renderWorks();
+        renderExperiences();
+
+        if (workModal.classList.contains('open')) {
+          populateWorkModal(activeWorkIdx, currentSlideIdx);
+        }
+      }
+
+      /* ============================================================
+         4. CASE STUDY MULTI-IMAGE CAROUSEL MODAL
+         ============================================================ */
+      const workModal = document.getElementById('workModal');
+      const carouselTrack = document.getElementById('carouselTrack');
+      const carouselThumbs = document.getElementById('carouselThumbs');
+      const carouselPrevBtn = document.getElementById('carouselPrevBtn');
+      const carouselNextBtn = document.getElementById('carouselNextBtn');
+      const carouselCounter = document.getElementById('carouselCounter');
+
+      function goToSlide(idx) {
+        const imgs = WORKS_DATA[activeWorkIdx].images;
+        currentSlideIdx = Math.max(0, Math.min(idx, imgs.length - 1));
+        carouselTrack.scrollTo({ left: currentSlideIdx * carouselTrack.clientWidth, behavior: 'smooth' });
+        updateCarouselUI();
+      }
+
+      function updateCarouselUI() {
+        const total = WORKS_DATA[activeWorkIdx].images.length;
+        carouselCounter.textContent = `${currentSlideIdx + 1} / ${total}`;
+        carouselPrevBtn.classList.toggle('hidden', total <= 1 || currentSlideIdx === 0);
+        carouselNextBtn.classList.toggle('hidden', total <= 1 || currentSlideIdx >= total - 1);
+        carouselThumbs.querySelectorAll('.thumb-item').forEach((th, i) => {
+          th.classList.toggle('active', i === currentSlideIdx);
+        });
+      }
+
+      function populateWorkModal(workIdx, slideIdx) {
+        activeWorkIdx = (workIdx + WORKS_DATA.length) % WORKS_DATA.length;
+        const work = WORKS_DATA[activeWorkIdx];
+        const d = work[currentLang];
+
+        document.getElementById('modalCatBadge').textContent = d.catLabel;
+        document.getElementById('modalTitle').textContent = d.title;
+        document.getElementById('modalLead').textContent = d.summary;
+        document.getElementById('modalChallenge').textContent = d.challenge;
+        document.getElementById('modalSolution').textContent = d.solution;
+        document.getElementById('modalImpact').textContent = d.impact;
+        document.getElementById('modalDeliverables').innerHTML = d.deliverables.map((x) => `<li>${x}</li>`).join('');
+
+        carouselTrack.innerHTML = work.images.map(
+          (src, i) => `<div class="carousel-slide"><img src="${src}" alt="${d.title} #${i + 1}" /></div>`
+        ).join('');
+
+        carouselThumbs.innerHTML = work.images.length > 1
+          ? work.images.map((src, i) => `<button type="button" class="thumb-item ${i === 0 ? 'active' : ''}" data-slide="${i}" aria-label="Slide ${i + 1}"><img src="${src}" alt="" /></button>`).join('')
+          : '';
+
+        carouselThumbs.querySelectorAll('.thumb-item').forEach((btn) => {
+          btn.addEventListener('click', () => goToSlide(Number(btn.dataset.slide)));
+        });
+
+        currentSlideIdx = slideIdx || 0;
+        requestAnimationFrame(() => {
+          carouselTrack.scrollLeft = currentSlideIdx * carouselTrack.clientWidth;
+          updateCarouselUI();
+        });
+      }
+
+      function openWorkModal(idx) {
+        populateWorkModal(idx, 0);
+        workModal.classList.add('open');
+        workModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeWorkModal() {
+        workModal.classList.remove('open');
+        workModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      carouselTrack.addEventListener('scroll', () => {
+        if (!carouselTrack.clientWidth) return;
+        const idx = Math.round(carouselTrack.scrollLeft / carouselTrack.clientWidth);
+        if (idx !== currentSlideIdx) {
+          currentSlideIdx = idx;
+          updateCarouselUI();
+        }
+      }, { passive: true });
+
+      carouselPrevBtn.addEventListener('click', () => goToSlide(currentSlideIdx - 1));
+      carouselNextBtn.addEventListener('click', () => goToSlide(currentSlideIdx + 1));
+      document.getElementById('modalPrevWork').addEventListener('click', () => populateWorkModal(activeWorkIdx - 1, 0));
+      document.getElementById('modalNextWork').addEventListener('click', () => populateWorkModal(activeWorkIdx + 1, 0));
+      document.getElementById('workModalCloseBtn').addEventListener('click', closeWorkModal);
+      workModal.addEventListener('click', (e) => { if (e.target === workModal) closeWorkModal(); });
+
+      /* ============================================================
+         5. SKILL DETAIL MODAL
+         ============================================================ */
+      const skillModal = document.getElementById('skillModal');
+      let skillModalFilter = 'all';
+
+      function openSkillModal(idx) {
+        const cap = CAPABILITIES_DATA[idx];
+        const d = cap[currentLang];
+        skillModalFilter = cap.filter;
+        document.getElementById('skillModalTag').textContent = `${cap.num} / ${d.tag}`;
+        document.getElementById('skillModalTitle').innerHTML = d.title.replace(/<br\s*\/?>/gi, ' ');
+        document.getElementById('skillModalDesc').textContent = d.desc;
+        document.getElementById('skillModalList').innerHTML = d.items.map((item) => `<span class="tag-chip">${item}</span>`).join('');
+        skillModal.classList.add('open');
+        skillModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeSkillModal() {
+        skillModal.classList.remove('open');
+        skillModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      document.getElementById('skillModalCloseBtn').addEventListener('click', closeSkillModal);
+      skillModal.addEventListener('click', (e) => { if (e.target === skillModal) closeSkillModal(); });
+      document.getElementById('skillModalGoWork').addEventListener('click', () => {
+        closeSkillModal();
+        currentFilter = skillModalFilter;
+        document.querySelectorAll('.filter-bar button').forEach((b) => {
+          b.classList.toggle('active', b.dataset.filter === currentFilter);
+        });
+        renderWorks();
+      });
+
+      /* ============================================================
+         6. EVENT LISTENERS (LANGUAGE, METRIC, FILTER, LENS, COPY)
+         ============================================================ */
+      document.getElementById('langToggle').addEventListener('click', () => {
+        currentLang = currentLang === 'zh' ? 'en' : 'zh';
+        try { localStorage.setItem('jerry_web2_lang', currentLang); } catch (e) {}
+        applyLanguage();
+      });
+
+      const cycleMetricBtn = document.getElementById('cycleMetricBtn');
+      cycleMetricBtn.addEventListener('click', () => {
+        metricIdx = (metricIdx + 1) % HERO_METRICS.length;
+        cycleMetricBtn.classList.toggle('rotated');
+        renderHeroMetric(true);
+      });
+
+      document.querySelectorAll('.lens-tabs button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentLens = btn.dataset.lens;
+          renderLens();
+        });
+      });
+
+      document.querySelectorAll('.filter-bar button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          currentFilter = btn.dataset.filter;
+          document.querySelectorAll('.filter-bar button').forEach((b) => {
+            b.classList.toggle('active', b === btn);
+          });
+          renderWorks();
+        });
+      });
+
+      function copyEmail() {
+        const email = 'a65756751@yahoo.com.tw';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(() => showToast(t('toast.copied'))).catch(() => showToast(t('toast.copied')));
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = email;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+          showToast(t('toast.copied'));
+        }
+      }
+
+      document.getElementById('copyEmailBtn').addEventListener('click', copyEmail);
+      document.getElementById('copyEmailPill').addEventListener('click', copyEmail);
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          if (workModal.classList.contains('open')) closeWorkModal();
+          if (skillModal.classList.contains('open')) closeSkillModal();
+        } else if (workModal.classList.contains('open')) {
+          if (e.key === 'ArrowLeft') goToSlide(currentSlideIdx - 1);
+          if (e.key === 'ArrowRight') goToSlide(currentSlideIdx + 1);
+        }
+      });
+
+      /* ============================================================
+         7. PARALLAX, HEADER SCROLL & REVEAL OBSERVER
+         ============================================================ */
+      const parallaxEls = document.querySelectorAll('[data-parallax]');
+      let targetX = 0, targetY = 0, currentX = 0, currentY = 0;
+
+      window.addEventListener('pointermove', (e) => {
+        targetX = (e.clientX / window.innerWidth - 0.5) * 2;
+        targetY = (e.clientY / window.innerHeight - 0.5) * 2;
+      }, { passive: true });
+
+      (function animateParallax() {
+        currentX += (targetX - currentX) * 0.05;
+        currentY += (targetY - currentY) * 0.05;
+        parallaxEls.forEach((el) => {
+          const depth = parseFloat(el.getAttribute('data-parallax')) || 10;
+          el.style.transform = `translate3d(${(-currentX * depth).toFixed(2)}px, ${(-currentY * depth).toFixed(2)}px, 0)`;
+        });
+        requestAnimationFrame(animateParallax);
+      })();
+
+      const header = document.getElementById('siteHeader');
+      const navLinks = document.querySelectorAll('.site-nav a[data-nav]');
+      const navSections = ['hero', 'capabilities', 'portfolio', 'experience', 'vision'];
+
+      function updateScrollUI() {
+        const y = window.scrollY;
+        header.classList.toggle('scrolled', y > 40);
+        let active = '';
+        if (window.innerHeight + y >= document.documentElement.scrollHeight - 60) {
+          active = 'vision';
+        } else {
+          navSections.forEach((id) => {
+            const el = document.getElementById(id);
+            if (el && y >= el.offsetTop - window.innerHeight * 0.42) {
+              active = id === 'hero' ? '' : id;
+            }
+          });
+        }
+        navLinks.forEach((a) => a.classList.toggle('active', a.dataset.nav === active));
+      }
+
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
+
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+      /* ============================================================
+         8. NANO BANANA ORGANIC PRISMATIC HALFTONE FLUID SHADER (WebGL)
+            Interactive cursor-driven liquid wake with diagonal hexagonal
+            RGB subpixel halftone dot-matrix & chromatic dispersion
+         ============================================================ */
+      (function initBananaFluidShader() {
+        const fCanvas = document.getElementById('fluid-shader-canvas');
+        if (!fCanvas) return;
+
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reducedMotion) {
+          fCanvas.style.display = 'none';
+          return;
+        }
+
+        const gl = fCanvas.getContext('webgl', {
+          alpha: true,
+          antialias: false,
+          depth: false,
+          stencil: false,
+          premultipliedAlpha: true,
+          preserveDrawingBuffer: false
+        });
+
+        const TRAIL_COUNT = 16;
+        const trail = [];
+        for (let i = 0; i < TRAIL_COUNT; i++) {
+          trail.push({ x: 0.5, y: 0.5, energy: 0, radius: 0.09, vx: 0, vy: 0 });
+        }
+        let trailCursor = 0;
+        let lastInjectTime = 0;
+        let lastPx = window.innerWidth * 0.5;
+        let lastPy = window.innerHeight * 0.5;
+        let pointerX = 0.5;
+        let pointerY = 0.5;
+        let smoothMx = 0.5;
+        let smoothMy = 0.5;
+        let velX = 0;
+        let velY = 0;
+        let activeEnergy = 0;
+        let dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
+        function injectFluidNode(nx, ny, speed, dx, dy) {
+          const node = trail[trailCursor];
+          node.x = nx;
+          node.y = ny;
+          node.energy = Math.min(1.25, 0.48 + speed * 14.0);
+          node.radius = 0.085 + Math.min(0.06, speed * 0.9);
+          node.vx = dx * 0.28;
+          node.vy = dy * 0.28;
+          trailCursor = (trailCursor + 1) % TRAIL_COUNT;
+        }
+
+        function onPointerMove(e) {
+          const w = window.innerWidth || 1;
+          const h = window.innerHeight || 1;
+          const nx = e.clientX / w;
+          const ny = 1.0 - e.clientY / h;
+          const dx = (e.clientX - lastPx) / Math.min(w, h);
+          const dy = -(e.clientY - lastPy) / Math.min(w, h);
+          const speed = Math.hypot(dx, dy);
+
+          pointerX = nx;
+          pointerY = ny;
+          velX = Math.max(-1.6, Math.min(1.6, velX * 0.65 + dx * 6.5));
+          velY = Math.max(-1.6, Math.min(1.6, velY * 0.65 + dy * 6.5));
+          activeEnergy = Math.min(1.0, activeEnergy + Math.min(0.45, 0.14 + speed * 4.5));
+
+          const now = performance.now();
+          if (speed > 0.004 || now - lastInjectTime > 32) {
+            injectFluidNode(nx, ny, speed, dx, dy);
+            lastInjectTime = now;
+          }
+
+          lastPx = e.clientX;
+          lastPy = e.clientY;
+        }
+
+        window.addEventListener('pointermove', onPointerMove, { passive: true });
+        window.addEventListener('touchmove', (e) => {
+          if (e.touches && e.touches[0]) {
+            onPointerMove({ clientX: e.touches[0].clientX, clientY: e.touches[0].clientY });
+          }
+        }, { passive: true });
+
+        // Graceful Canvas 2D fallback if WebGL is unavailable
+        if (!gl) {
+          const ctx2d = fCanvas.getContext('2d');
+          function resize2d() {
+            fCanvas.width = window.innerWidth;
+            fCanvas.height = window.innerHeight;
+          }
+          window.addEventListener('resize', resize2d);
+          resize2d();
+          (function loop2d(t) {
+            ctx2d.clearRect(0, 0, fCanvas.width, fCanvas.height);
+            for (let i = 0; i < TRAIL_COUNT; i++) {
+              const n = trail[i];
+              n.energy *= 0.965;
+              n.radius += 0.002;
+              if (n.energy < 0.02) continue;
+              const cx = n.x * fCanvas.width;
+              const cy = (1 - n.y) * fCanvas.height;
+              const rad = n.radius * Math.min(fCanvas.width, fCanvas.height) * 1.4;
+              const g = ctx2d.createRadialGradient(cx, cy, 0, cx, cy, rad);
+              g.addColorStop(0, `rgba(170, 210, 255, ${(n.energy * 0.22).toFixed(3)})`);
+              g.addColorStop(0.5, `rgba(130, 175, 245, ${(n.energy * 0.1).toFixed(3)})`);
+              g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+              ctx2d.fillStyle = g;
+              ctx2d.beginPath();
+              ctx2d.arc(cx, cy, rad, 0, Math.PI * 2);
+              ctx2d.fill();
+            }
+            requestAnimationFrame(loop2d);
+          })(0);
+          return;
+        }
+
+        const vertSrc = `
+          attribute vec2 aPos;
+          void main() {
+            gl_Position = vec4(aPos, 0.0, 1.0);
+          }
+        `;
+
+        const fragSrc = `
+          precision highp float;
+
+          uniform vec2 uResolution;
+          uniform float uTime;
+          uniform float uDpr;
+          uniform vec2 uMouse;
+          uniform vec2 uVel;
+          uniform float uActive;
+          uniform vec4 uTrail[16];
+
+          float hash21(vec2 p) {
+            p = fract(p * vec2(123.34, 456.21));
+            p += dot(p, p + 45.32);
+            return fract(p.x * p.y);
+          }
+
+          float noise(vec2 p) {
+            vec2 i = floor(p);
+            vec2 f = fract(p);
+            vec2 u = f * f * (3.0 - 2.0 * f);
+            float a = hash21(i);
+            float b = hash21(i + vec2(1.0, 0.0));
+            float c = hash21(i + vec2(0.0, 1.0));
+            float d = hash21(i + vec2(1.0, 1.0));
+            return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+          }
+
+          float fbm(vec2 p) {
+            float v = 0.0;
+            float a = 0.5;
+            mat2 rot = mat2(0.80, 0.60, -0.60, 0.80);
+            for (int i = 0; i < 4; i++) {
+              v += a * noise(p);
+              p = rot * p * 2.02 + vec2(13.7, 7.1);
+              a *= 0.5;
+            }
+            return v;
+          }
+
+          // Smooth organic domain-warped liquid wave field
+          float fluidWave(vec2 p, float t, vec2 flowBias) {
+            vec2 q = vec2(
+              fbm(p * 1.45 + vec2(t * 0.14, -t * 0.11)),
+              fbm(p * 1.45 + vec2(5.2 - t * 0.12, 1.3 + t * 0.15))
+            );
+            vec2 r = vec2(
+              fbm(p * 1.65 + 2.35 * q + flowBias * 0.42 + vec2(1.7, 9.2) + t * 0.16),
+              fbm(p * 1.65 + 2.35 * q - flowBias * 0.34 + vec2(8.3, 2.8) - t * 0.14)
+            );
+            float f = fbm(p * 1.35 + 2.15 * r);
+            float crest = sin((p.x * 2.1 + p.y * 1.4 + f * 4.2) - t * 0.85) * 0.5 + 0.5;
+            return clamp(f * 0.78 + pow(crest, 2.2) * 0.34, 0.0, 1.0);
+          }
+
+          // Hexagonal halftone lattice distance from nearest dot center
+          float hexDotMask(vec2 fragPx, float pitch, float radiusNorm) {
+            // Subtle 14-degree optical tilt matching Nano Banana reference
+            mat2 tilt = mat2(0.9703, -0.2419, 0.2419, 0.9703);
+            vec2 p = (tilt * fragPx) / pitch;
+
+            vec2 r = vec2(1.0, 1.7320508);
+            vec2 h = r * 0.5;
+            vec2 a = mod(p, r) - h;
+            vec2 b = mod(p - h, r) - h;
+            vec2 gv = dot(a, a) < dot(b, b) ? a : b;
+
+            float d = length(gv);
+            float rad = clamp(radiusNorm, 0.0, 0.48);
+            return 1.0 - smoothstep(rad - 0.13, rad + 0.06, d);
+          }
+
+          void main() {
+            vec2 uv = gl_FragCoord.xy / uResolution;
+            float aspect = uResolution.x / max(uResolution.y, 1.0);
+            vec2 st = (uv - 0.5) * vec2(aspect, 1.0);
+            float t = uTime;
+
+            // Organic domain-warped distortion so cursor wake stretches like liquid silk
+            vec2 wakeWarp = vec2(
+              fbm(st * 2.4 + vec2(t * 0.34, -t * 0.22)) - 0.5,
+              fbm(st * 2.4 + vec2(-t * 0.26, t * 0.31) + 4.1) - 0.5
+            ) * 0.26;
+
+            // Anisotropic stretch along pointer flow direction
+            vec2 flowDir = normalize(uVel + vec2(0.55, -0.35));
+            vec2 flowPerp = vec2(-flowDir.y, flowDir.x);
+
+            // Accumulate 16 trailing organic fluid wake impulses
+            float wake = 0.0;
+            for (int i = 0; i < 16; i++) {
+              vec4 tr = uTrail[i];
+              if (tr.z > 0.005) {
+                vec2 rawDiff = (uv - tr.xy) * vec2(aspect, 1.0) + wakeWarp * (0.55 + tr.w * 2.4);
+                vec2 anisoDiff = vec2(dot(rawDiff, flowDir) * 0.72, dot(rawDiff, flowPerp) * 1.18);
+                float dist = length(anisoDiff);
+                float rad = tr.w * 1.18;
+                float contrib = exp(-(dist * dist) / max(rad * rad * 0.68, 0.0008)) * tr.z;
+                wake += contrib;
+              }
+            }
+
+            // Live cursor head organic wave plume (anisotropically stretched, never a rigid circle)
+            vec2 headRaw = (uv - uMouse) * vec2(aspect, 1.0) + wakeWarp * 0.92;
+            vec2 headAniso = vec2(dot(headRaw, flowDir) * 0.68, dot(headRaw, flowPerp) * 1.15);
+            float headDist = length(headAniso);
+            float headBloom = exp(-(headDist * headDist) / 0.055) * uActive * 0.88;
+
+            // Combine into smooth organic envelope (silky curved plume)
+            float rawField = wake * 0.58 + headBloom;
+            float envelope = smoothstep(0.04, 0.95, rawField);
+
+            if (envelope < 0.004) {
+              gl_FragColor = vec4(0.0);
+              return;
+            }
+
+            // Sample RGB fluid channels with chromatic prism dispersion
+            vec2 dispDir = flowDir;
+            float dispAmt = 0.042 + length(uVel) * 0.024;
+
+            float wR = fluidWave(st * 1.48 + dispDir * dispAmt, t * 0.92 + 0.09, uVel);
+            float wG = fluidWave(st * 1.48, t * 0.92, uVel);
+            float wB = fluidWave(st * 1.48 - dispDir * dispAmt, t * 0.92 - 0.09, uVel);
+
+            // Shape wave contrast so luminous ribbons & dark troughs appear clearly
+            float iR = smoothstep(0.16, 0.90, wR) * envelope;
+            float iG = smoothstep(0.18, 0.88, wG) * envelope;
+            float iB = smoothstep(0.16, 0.90, wB) * envelope;
+
+            // Nano Banana pearlescent silver-ivory core with crisp prismatic RGB edge dispersion
+            float edgeZone = envelope * (1.0 - envelope * 0.52);
+            float pitch = 6.2 * uDpr;
+            float subShift = 1.15 * uDpr;
+
+            // Evaluate RGB subpixel hexagonal halftone dots with optical subpixel separation
+            float dotR = hexDotMask(gl_FragCoord.xy + vec2(subShift, -subShift * 0.55), pitch, 0.09 + iR * 0.39);
+            float dotG = hexDotMask(gl_FragCoord.xy, pitch, 0.09 + iG * 0.39);
+            float dotB = hexDotMask(gl_FragCoord.xy + vec2(-subShift, subShift * 0.55), pitch, 0.09 + iB * 0.39);
+
+            // Balanced iridescent pearl-silver + warm-gold / cyan-mint / ice-blue optical palette
+            vec3 dotColor = vec3(
+              dotR * (0.70 + 0.44 * iR + 0.22 * edgeZone),
+              dotG * (0.72 + 0.44 * iG + 0.20 * edgeZone),
+              dotB * (0.76 + 0.46 * iB + 0.24 * edgeZone)
+            );
+
+            // Subtle chromatic shimmer along fluid wave gradients (warm ivory/cyan/mint prism)
+            float prismPhase = (wR - wB) * 6.0 + t * 0.55;
+            vec3 spectralTint = 0.88 + 0.16 * cos(prismPhase + vec3(0.4, 2.1, 3.8));
+            dotColor *= spectralTint;
+
+            // Soft velvety smoky halo under the crisp halftone dots
+            vec3 mistGlow = vec3(iR * 0.23, iG * 0.25, iB * 0.30) * spectralTint;
+
+            // Combine & keep balanced so flowers and glass UI stay razor clear
+            vec3 finalCol = (dotColor * 0.68 + mistGlow * 0.62) * smoothstep(0.0, 0.42, envelope);
+
+            // Soften near extreme viewport edges
+            float edgeFade = smoothstep(0.0, 0.05, uv.x) * smoothstep(1.0, 0.95, uv.x)
+                           * smoothstep(0.0, 0.05, uv.y) * smoothstep(1.0, 0.95, uv.y);
+
+            finalCol *= edgeFade * 0.86;
+            float alpha = clamp(max(finalCol.r, max(finalCol.g, finalCol.b)), 0.0, 1.0);
+            gl_FragColor = vec4(finalCol, alpha);
+          }
+        `;
+
+        function compileShader(type, src) {
+          const sh = gl.createShader(type);
+          gl.shaderSource(sh, src);
+          gl.compileShader(sh);
+          if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+            console.warn('Fluid shader compile warning:', gl.getShaderInfoLog(sh));
+            return null;
+          }
+          return sh;
+        }
+
+        const vs = compileShader(gl.VERTEX_SHADER, vertSrc);
+        const fs = compileShader(gl.FRAGMENT_SHADER, fragSrc);
+        if (!vs || !fs) return;
+
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+
+        gl.useProgram(prog);
+
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        const aPosLoc = gl.getAttribLocation(prog, 'aPos');
+        gl.enableVertexAttribArray(aPosLoc);
+        gl.vertexAttribPointer(aPosLoc, 2, gl.FLOAT, false, 0, 0);
+
+        const uRes = gl.getUniformLocation(prog, 'uResolution');
+        const uTime = gl.getUniformLocation(prog, 'uTime');
+        const uDpr = gl.getUniformLocation(prog, 'uDpr');
+        const uMouse = gl.getUniformLocation(prog, 'uMouse');
+        const uVel = gl.getUniformLocation(prog, 'uVel');
+        const uActive = gl.getUniformLocation(prog, 'uActive');
+        const uTrailLoc = gl.getUniformLocation(prog, 'uTrail[0]');
+        const trailFloatData = new Float32Array(TRAIL_COUNT * 4);
+
+        function resizeGL() {
+          dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+          const w = Math.floor(window.innerWidth * dpr);
+          const h = Math.floor(window.innerHeight * dpr);
+          if (fCanvas.width !== w || fCanvas.height !== h) {
+            fCanvas.width = w;
+            fCanvas.height = h;
+            gl.viewport(0, 0, w, h);
+          }
+        }
+        window.addEventListener('resize', resizeGL);
+        resizeGL();
+
+        const startTime = performance.now();
+        function frame(now) {
+          const t = (now - startTime) * 0.001;
+
+          // Smooth pointer tracking & natural fluid decay
+          smoothMx += (pointerX - smoothMx) * 0.14;
+          smoothMy += (pointerY - smoothMy) * 0.14;
+          velX *= 0.91;
+          velY *= 0.91;
+          activeEnergy *= 0.968;
+
+          // Evolve organic trail nodes: soft curl drift, expansion, and silky dissipation
+          for (let i = 0; i < TRAIL_COUNT; i++) {
+            const n = trail[i];
+            if (n.energy > 0.003) {
+              n.x += n.vx * 0.018 + Math.sin(t * 1.35 + i) * 0.00055;
+              n.y += n.vy * 0.018 + Math.cos(t * 1.15 + i * 1.3) * 0.00055;
+              n.vx *= 0.94;
+              n.vy *= 0.94;
+              n.radius = Math.min(0.32, n.radius + 0.0024);
+              n.energy *= 0.974;
+            } else {
+              n.energy = 0;
+            }
+            const o = i * 4;
+            trailFloatData[o] = n.x;
+            trailFloatData[o + 1] = n.y;
+            trailFloatData[o + 2] = n.energy;
+            trailFloatData[o + 3] = n.radius;
+          }
+
+          gl.clearColor(0, 0, 0, 0);
+          gl.clear(gl.COLOR_BUFFER_BIT);
+          gl.uniform2f(uRes, fCanvas.width, fCanvas.height);
+          gl.uniform1f(uTime, t);
+          gl.uniform1f(uDpr, dpr);
+          gl.uniform2f(uMouse, smoothMx, smoothMy);
+          gl.uniform2f(uVel, velX, velY);
+          gl.uniform1f(uActive, activeEnergy);
+          gl.uniform4fv(uTrailLoc, trailFloatData);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      })();
+
+      /* ============================================================
+         9. SUBTLE AMBIENT BIOLUMINESCENT PARTICLES CANVAS
+         ============================================================ */
+      const canvas = document.getElementById('ambient-canvas');
+      const ctx = canvas.getContext('2d');
+      let cw = 0, ch = 0;
+      const particles = [];
+
+      function resizeCanvas() {
+        cw = canvas.width = window.innerWidth;
+        ch = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      for (let i = 0; i < 36; i++) {
+        particles.push({
+          x: Math.random() * cw,
+          y: Math.random() * ch,
+          r: Math.random() * 1.4 + 0.35,
+          vx: (Math.random() - 0.5) * 0.16,
+          vy: (Math.random() - 0.5) * 0.14 - 0.04,
+          alpha: Math.random() * 0.34 + 0.08,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      (function renderParticles(time) {
+        ctx.clearRect(0, 0, cw, ch);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < -10) p.x = cw + 10;
+          if (p.x > cw + 10) p.x = -10;
+          if (p.y < -10) p.y = ch + 10;
+          if (p.y > ch + 10) p.y = -10;
+          const pulse = 0.65 + 0.35 * Math.sin(time * 0.0012 + p.phase);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(176, 212, 250, ${(p.alpha * pulse).toFixed(3)})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(renderParticles);
+      })(0);
+
+      // Initial render
+      bindSpotlights(document);
+      applyLanguage();
+    })();
+  </script>
+</body>
+</html>
