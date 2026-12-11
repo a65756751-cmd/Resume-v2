@@ -1638,21 +1638,51 @@
 
     @media (max-width: 768px) {
       .site-header {
-        grid-template-columns: auto 1fr;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 14px 14px;
+        width: 100%;
       }
       .site-nav {
-        grid-column: 1;
-        gap: 14px;
+        flex: 1 1 auto;
+        min-width: 0;
+        gap: 9px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-right: 4px;
+      }
+      .site-nav::-webkit-scrollbar {
+        display: none;
       }
       .site-nav a {
-        font-size: 10.5px;
+        font-size: 9.2px;
+        letter-spacing: 0.03em;
+        flex-shrink: 0;
       }
       .header-right {
-        grid-column: 2;
-        gap: 10px;
+        flex: 0 0 auto;
+        flex-shrink: 0;
+        gap: 8px;
+      }
+      .lang-pill {
+        flex-shrink: 0;
+        padding: 5px 10px;
+        min-width: 38px;
+        text-align: center;
       }
       .brand-logo {
         display: none;
+      }
+      .hero-title-row {
+        max-width: 100%;
+      }
+      .hero-title-row svg {
+        height: clamp(20px, 6.2vw, 34px);
+        width: auto;
+        max-width: 100%;
       }
       #hero {
         height: auto;
@@ -2262,10 +2292,10 @@
           'toast.copied': '已複製聯絡信箱：a65756751@yahoo.com.tw'
         },
         en: {
-          'nav.capabilities': 'CAPABILITIES',
+          'nav.capabilities': 'SKILLS',
           'nav.portfolio': 'PORTFOLIO',
           'nav.experience': 'EXPERIENCE',
-          'nav.contact': 'VISION & CONTACT',
+          'nav.contact': 'CONTACT',
           'hero.cardKicker': 'JERRY LIN / SENIOR UI·UX DESIGNER',
           'hero.resumeBtn': 'RESUME PDF',
           'hero.roleBadge': 'SENIOR UI/UX DESIGNER & DIGITAL VISUAL STRATEGIST',
